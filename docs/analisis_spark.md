@@ -1,4 +1,4 @@
-# Análisis Spark de Javier: S03
+# Análisis Spark de Javier: S01, S03, S04 y S06
 
 ## Objetivo y alcance
 
@@ -12,7 +12,7 @@ Se revisaron el enunciado oficial (pp. 15–16) y la división del sprint 2
 a Javier. No hay discrepancia que cambie S03. Hora/día/mes es la concreción
 del plan y de esta tarea. Edward conserva ETL, fuentes, S02/S08; Dylan,
 Hadoop/Hive; Fabio, dashboard, S05/S10 y publicación. S04/S06/S07/S09 y el
-benchmark siguen pendientes.
+benchmark se desarrollan por bloques; S04 y S06 se documentan a continuación.
 
 ## Entrada e integridad
 
@@ -227,3 +227,141 @@ tamaños/fuentes exigidos, registrar plan/recursos y medir lectura, procesamient
 y escritura. Las pruebas locales no acreditan escalabilidad, rendimiento,
 cobertura temporal ni integración entre motores. Resultados reales de esta
 fase: [RESULTADOS_S03.md](../spark/pruebas/RESULTADOS_S03.md).
+
+## S04: correlación entre variables
+
+**Pregunta:** ¿cómo covarían linealmente dos magnitudes en los mismos períodos
+y zonas? [S04.py](../spark/consultas/S04.py) recibe el mismo contrato y reutiliza
+S03 para calcular una media decimal por período. Interfaz:
+
+```python
+correlacion_variables(
+    lecturas, *, variable_x, variable_y, granularidad="dia",
+    desde=None, hasta=None, zona_id=None, sintetico=None,
+    unidad_x=None, unidad_y=None, tipo_sensor_x=None, tipo_sensor_y=None,
+    min_pares=3,
+)
+```
+
+Las variables deben ser distintas; `min_pares` es entero >=2, predeterminado
+3. Hora/día/mes, fechas UTC y `[desde,hasta)` conservan la semántica de S03.
+Cada serie requiere una única combinación unidad/tipo por zona, fuente y
+naturaleza en el intervalo. Si hay varias, se rechaza la ambigüedad y deben
+seleccionarse `unidad_x/y` y/o `tipo_sensor_x/y`. No se convierten unidades.
+Las unidades X e Y pueden diferir: Pearson compara magnitudes distintas.
+
+**Política de procedencia:** solo se emparejan la misma `zona_id`, `fuente`
+y marca `sintetico`. Dos fuentes distintas producen cobertura separada sin
+correlación, aunque coincidan sus horas. Correlacionar fuentes complementarias
+requerirá una política explícita de integración con Edward; no renombrar una
+fuente para forzar el join. No hay joins entre zonas ni asignación de ciudades.
+
+Un par representa las medias X/Y de un mismo período calendario UTC. Tras
+comprobar unicidad de unidad/tipo, hay como máximo una fila por lado y clave
+de emparejamiento. Duplicados de lecturas pesan en la media previa y su conteo,
+sin multiplicar filas del join. Solo los períodos completos en ambos lados
+contribuyen al coeficiente; cada par tiene igual peso.
+
+Se usa `corr`, Pearson: `r = sum((x-x̄)(y-ȳ)) /
+sqrt(sum((x-x̄)²) * sum((y-ȳ)²))`. Las medias y el centrado se calculan en
+decimal; las diferencias centradas se convierten explícitamente a double para
+el algoritmo nativo. Esto evita perder diferencias pequeñas por convertir
+directamente valores de gran magnitud. Pearson es aproximado en coma flotante.
+Referencia: [corr de Spark 4.0.1](https://spark.apache.org/docs/4.0.1/api/python/reference/pyspark.sql/api/pyspark.sql.functions.corr.html).
+
+La salida es una fila por zona/fuente/naturaleza presentes en cualquiera de
+las variables, con `variable_x/y`, `unidad_x/y`, `tipo_sensor_x/y`,
+`granularidad`, `min_pares`, `cantidad_pares`, `correlacion_pearson`,
+`periodos_x/y`, `cantidad_lecturas_x/y`, `primer_periodo_x/y`,
+`ultimo_periodo_x/y`, `primer_periodo_comun`, `ultimo_periodo_comun` y `estado`.
+Los conteos son long; Pearson es double; extremos temporales son timestamps.
+Orden: zona, fuente, sintetico. Cero conteos indica ausencia, nunca se imputan
+valores medidos. Si ambas variables están ausentes se devuelve un esquema vacío
+estable; si solo falta una se conserva la fila de cobertura.
+
+Estados: `variable_ausente`, `sin_pares`, `muestra_insuficiente`,
+`serie_constante`, `no_calculable` o `calculada`. En los cinco primeros Pearson
+es NULL, nunca un cero ficticio. Un cero calculado sí puede ser un resultado
+válido. Se mantienen cobertura y conteos incluso si el coeficiente no existe.
+La dispersión y el tamaño se comprueban antes de aportar valores a `corr`;
+así una serie constante no activa una división por cero con ANSI habilitado.
+
+**Interpretación:** correlación no implica causalidad. Tres pares son solo
+un mínimo operativo, no evidencia de significancia; un coeficiente alto no
+prueba una relación causal. Autocorrelación temporal, cobertura espacial,
+muestreo desigual y pares ausentes pueden sesgar el análisis. No se extrapola.
+Las pruebas contrastan 1, -1, 0, constantes, alineación, fuentes y unidades,
+duplicados, precisión, particiones y SQL independiente.
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S04 \
+  --entrada spark/datos_muestra/correlacion_tendencias_sinteticas.jsonl --formato jsonl \
+  --variable-x pm25 --variable-y pm10 --granularidad dia
+```
+
+La muestra contiene ocho lecturas sintéticas, cuatro pares con X=1,2,3,4 e
+Y=2,4,6,8 en días 1,2,3,5 de enero de 2025: se espera Pearson 1. No demuestra
+una relación ambiental observada. La comprobación de ambigüedad añade una
+acción escalar a la validación; agregaciones, joins, ventanas de centrado y
+ordenamiento restantes son transformaciones perezosas. Reutilizar/cachear
+la entrada corresponde al llamador; los joins y shuffles deben medirse a escala.
+
+## S06: tendencias históricas y huecos calendario
+
+**Pregunta:** ¿cuánto cambia la media respecto al período anterior y cuál es
+su media móvil? [S06.py](../spark/consultas/S06.py) reutiliza S03:
+
+```python
+tendencias_temporales(
+    lecturas, *, granularidad="dia", ventana_periodos=3,
+    desde=None, hasta=None, zona_id=None, variable=None, sintetico=None,
+    tipo_sensor=None,
+)
+```
+
+`ventana_periodos` es un entero positivo. Cada serie conserva zona, tipo,
+variable, unidad, fuente y naturaleza. `lag` obtiene el valor y timestamp
+anteriores **observados**, y `timestamp_add` comprueba si representan períodos
+calendario contiguos. Diciembre→enero es válido; día 1→día 3 tiene un hueco.
+
+`variacion_absoluta = media_actual - media_anterior`. Solo se calcula entre
+períodos contiguos. `variacion_porcentual = 100 * variacion_absoluta /
+media_anterior`, con denominador con su signo; NULL si es cero, falta el
+anterior o hay un hueco. El valor previo observado sigue visible para auditar
+el hueco, pero no se presenta como comparación consecutiva.
+
+La ventana usa `rowsBetween(1-k,0)` sobre períodos observados. Se emite
+`promedio_movil` **solo** si hay k períodos y el inicio coincide con el inicio
+calendario esperado: garantiza k períodos consecutivos, sin rellenar ceros.
+Los primeros k-1 resultados y las ventanas que cruzan huecos tienen NULL.
+Después de recuperar k períodos consecutivos vuelve a calcularse.
+La media móvil pondera por igual cada media periódica, no cada lectura.
+`cantidad_lecturas_ventana` muestra cuántas observaciones originan esos valores.
+Los filtros se aplican antes de crear ventanas, sin usar historia exterior.
+
+Se conservan las once columnas S03 y se añaden `periodo_anterior`,
+`valor_anterior`, `periodos_consecutivos`, `variacion_absoluta`,
+`variacion_porcentual`, `periodos_ventana`, `inicio_ventana`,
+`cantidad_lecturas_ventana`, `ventana_completa`, `promedio_movil`,
+`cobertura_inicio`, `cobertura_fin`, `periodos_observados`, `granularidad`
+y `ventana_periodos`. Media móvil decimal(26,14), variación absoluta
+decimal(23,10), porcentaje decimal(38,10), con redondeo HALF_UP nativo a la
+escala de salida. No hay conversiones a double. Orden temporal seguido de
+las dimensiones de serie. `periodos_consecutivos` es NULL en la primera fila.
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S06 \
+  --entrada spark/datos_muestra/correlacion_tendencias_sinteticas.jsonl --formato jsonl \
+  --variable pm25 --ventana-periodos 3 --granularidad dia
+```
+
+Para X=1,2,3,4 en días 1,2,3,5, la media móvil es NULL,NULL,2,NULL; las
+variaciones absolutas son NULL,1,1,NULL. El cuarto período es observado pero
+no consecutivo. Las pruebas cubren crecimiento, descenso, constantes, cero,
+negativos, cambios de calendario, pesos, aislamiento de series y particiones.
+
+Se usan ventanas distribuidas por serie: requieren intercambio y ordenamiento,
+y una serie muy concentrada puede limitar paralelismo. S06 añade únicamente
+transformaciones a la validación S03. Es descripción histórica, no una
+predicción validada. Fuente, calidad y cobertura dependen de Edward; rutas y
+recursos de Dylan; Fabio debe representar NULL y los indicadores de cobertura.

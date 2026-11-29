@@ -1,9 +1,10 @@
-# Spark: base mínima, S01 y S03
+# Spark: S01, S03, S04 y S06
 
 Analítica de Javier, sprint 2. Incluye S01 («Sensores que generan más
 información», medida en **cantidad de lecturas**) y S03 (evolución temporal
 por hora, día o mes UTC). El ETL, conectores, Hadoop, dashboard, benchmark
-y los demás análisis conservan su alcance pendiente.
+y los demás análisis conservan su alcance pendiente. S04 y S06 amplían la
+analítica con correlación alineada y tendencias con cobertura calendario.
 
 ## Base y alcance documental
 
@@ -220,7 +221,7 @@ java -version
 ```
 
 Omitir `--consulta` mantiene S01. `--granularidad`, `--variable` y
-`--tipo-sensor` requieren S03; pasarlos a S01 produce un error explícito.
+`--tipo-sensor` no se admiten en S01; la ayuda indica las consultas aplicables.
 S03 usa `dia` si se omite `--granularidad`. `--limite` solo controla la tabla
 mostrada. El ejemplo S03 devuelve 3 lecturas, promedio `5.4068926667`, mínimo
 `-0.125000` y máximo `12.345678` para el período `2025-01-01T00:00:00Z`.
@@ -240,6 +241,34 @@ Las pruebas de datos mixtos cambian etiquetas solo en memoria; no acreditan
 observaciones reales. Las pruebas históricas del sprint 1 no se modifican.
 
 ## Coordinación pendiente
+
+### S04 y S06
+
+Las funciones públicas `correlacion_variables` y `tendencias_temporales` viven
+en `spark/consultas/S04.py` y `S06.py`. Reutilizan S03 y el contrato vigente.
+S04 requiere `--variable-x` y `--variable-y`; `--min-pares` es 3 por defecto,
+y `--unidad-x/y`, `--tipo-sensor-x/y` resuelven series ambiguas. Solo empareja
+zona, período, fuente y naturaleza idénticos. Expone unidades, tamaño de
+muestra, cobertura y estado; una correlación indefinida es NULL.
+
+S06 acepta los filtros de S03 y `--ventana-periodos` (predeterminado 3).
+Las diferencias y medias móviles requieren períodos calendario consecutivos;
+los huecos y denominadores cero producen NULL, con cobertura visible.
+La muestra adicional contiene ocho lecturas **totalmente sintéticas**:
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S04 \
+  --entrada spark/datos_muestra/correlacion_tendencias_sinteticas.jsonl --formato jsonl \
+  --variable-x pm25 --variable-y pm10
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S06 \
+  --entrada spark/datos_muestra/correlacion_tendencias_sinteticas.jsonl --formato jsonl \
+  --variable pm25 --ventana-periodos 3
+```
+
+S01 sigue siendo predeterminada. Los argumentos exclusivos de cada consulta
+se rechazan en las otras. Detalles matemáticos y esquemas en
+[analisis_spark.md](../docs/analisis_spark.md); evidencia del bloque en
+[RESULTADOS_S04_S06.md](pruebas/RESULTADOS_S04_S06.md).
 
 - **Edward:** aprobar/revisar esta propuesta, representación del ID y decimal,
   normalización UTC, política de nulos/duplicados/revisiones, reporte de calidad,
