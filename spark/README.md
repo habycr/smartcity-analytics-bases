@@ -1,9 +1,9 @@
-# Spark: base mínima y S01
+# Spark: base mínima, S01 y S03
 
-Primer bloque de Javier, sprint 2. Incluye únicamente el análisis descriptivo
-S01 («Sensores que generan más información»): información significa **cantidad
-de lecturas**, no bytes ni estado físico del sensor. No incluye ETL de fuentes
-crudas, conectores, Hadoop, dashboard, benchmark ni otras consultas.
+Analítica de Javier, sprint 2. Incluye S01 («Sensores que generan más
+información», medida en **cantidad de lecturas**) y S03 (evolución temporal
+por hora, día o mes UTC). El ETL, conectores, Hadoop, dashboard, benchmark
+y los demás análisis conservan su alcance pendiente.
 
 ## Base y alcance documental
 
@@ -13,10 +13,12 @@ después de `git fetch origin`, en
 La rama inicial era `development`, sin diferencias rastreadas. Existían tres
 PNG sin seguimiento en `docs/informe_sprint1/figuras/`, conservados.
 No se encontraron instrucciones `AGENTS.md` aplicables.
+S03 continúa desde `a9a8869a62dcbd5419e19a6ce96f22376f0989fa`, con S01 ya
+versionada. Su validación se registra en [RESULTADOS_S03.md](pruebas/RESULTADOS_S03.md).
 
 Se leyeron el enunciado oficial `CE3101_Enunciado_Proyecto_II_Semestre_2026.pdf`
 (28 páginas) y `Division_Sprint2_SmartCity-1.pdf` (11 páginas) antes de implementar.
-No se encontró una contradicción que afecte S01: enunciado p. 16 y división
+No se encontró una contradicción que afecte S01/S03: enunciado p. 16 y división
 pp. 5/7 coinciden. El enunciado prevalece. La división propone Hive, carpetas,
 calendario intermedio y responsabilidades; no son exigencias del profesor.
 El enunciado permite MapReduce o Hive, y exige al menos 1.000.000 de registros
@@ -43,7 +45,7 @@ aprobado por todo el equipo.** No crea ni sustituye el futuro contrato común
 Edward entregaría una instantánea curated de lecturas con estos campos,
 representada por un DataFrame o por Parquet. JSONL normalizado sirve también
 para intercambio pequeño y pruebas sin bases de datos. Esquema explícito en
-[contrato.py](contrato.py); los campos adicionales no participan en S01.
+[contrato.py](contrato.py); los campos adicionales no participan en S01/S03.
 
 | Campo obligatorio | Tipo Spark | Significado / representación JSONL |
 |---|---|---|
@@ -98,15 +100,15 @@ No se acepta `mongoexport` Extended JSON sin normalizar (`$date`,
 `$numberDecimal`, `$oid`): esta capa no es un conector ni el ETL de Edward.
 Parquet usa los tipos almacenados, sin imponer un esquema que oculte campos
 faltantes. JSONL usa esquema explícito y modo `FAILFAST` para errores de parseo;
-los campos omitidos quedan nulos y S01 los rechaza en entradas no vacías.
+los campos omitidos quedan nulos y las consultas los rechazan en entradas no vacías.
 
-**Duplicados:** S01 aplica semántica de filas (`COUNT(*)`). Toda repetición,
+**Duplicados:** S01 y S03 aplican semántica de filas (`COUNT(*)`). Toda repetición,
 incluido un `lectura_id` repetido o una fila idéntica, aumenta el conteo.
 No comprueba unicidad, no deduplica ni elige una revisión. El ETL debe reportar
 y resolver duplicados de forma acordada antes de publicar curated. Este
 comportamiento se prueba expresamente. No se corrigen nulos ni se imputan datos.
 
-## Función y salida
+## Función y salida S01
 
 ```python
 from spark.consultas.S01 import sensores_mas_informacion
@@ -143,6 +145,37 @@ conteo combina varias: Fabio debe conservar los filtros y el snapshot junto
 con el resultado. Persistencia, `run_id` y metadatos comunes se coordinarán
 antes de la integración de publicación, sin implementar ahora ese bloque.
 
+## Función y salida S03
+
+```python
+from spark.consultas.S03 import evolucion_temporal
+
+resultado = evolucion_temporal(
+    lecturas, granularidad="dia",  # hora | dia | mes
+    desde="2025-01-01T00:00:00Z", hasta="2025-02-01T00:00:00Z",
+    zona_id=None, variable="pm25", sintetico=True, tipo_sensor=None,
+)
+```
+
+Reutiliza el esquema, validador y utilidad de fechas de S01. Los filtros se
+combinan con AND antes de agrupar; los límites conservan `[desde, hasta)`.
+La serie se identifica por `periodo_inicio`, `zona_id`, `tipo_sensor`,
+`variable`, `unidad`, `fuente` y `sintetico`, ordenados ascendentemente en ese
+orden. Se incluyen tipo y fuente como dimensiones para preservar su significado.
+No se combinan observados y simulados en una misma fila.
+
+A esas claves añade `cantidad_lecturas` (long), `valor_promedio`
+(decimal(22,10)), `valor_minimo` y `valor_maximo` (decimal(18,6)). Cada lectura
+pesa igual, incluidos duplicados. Se conservan negativos y períodos parciales;
+los períodos sin lecturas están ausentes. Una entrada vacía conserva el esquema.
+La validación ejecuta una acción; filtros, agrupación y ordenamiento son
+transformaciones perezosas. La función no crea sesiones ni lee archivos.
+
+[Análisis y guía de defensa](../docs/analisis_spark.md): contrato completo,
+fórmulas, redondeo decimal nativo, contraste Spark SQL, ejemplos y límites.
+El contrato común `docs/contrato_sprint2.md` sigue sin existir en esta rama;
+la propuesta de entrada anterior continúa pendiente de aprobación del equipo.
+
 ## Reproducir en Ubuntu sin cambios globales
 
 Combinación elegida: Python **3.12**, PySpark **4.0.1**, Py4J **0.10.9.9**,
@@ -178,7 +211,19 @@ java -version
   --entrada spark/datos_muestra/lecturas_sinteticas.jsonl --formato jsonl \
   --desde 2025-01-01T00:00:00Z --hasta 2025-01-02T00:00:00Z \
   --zona-id DEMO-Z1 --datos sinteticos
+
+/tmp/smartcity-spark-venv/bin/python -m spark.cli \
+  --consulta S03 --granularidad dia \
+  --entrada spark/datos_muestra/lecturas_sinteticas.jsonl --formato jsonl \
+  --desde 2025-01-01T00:00:00Z --hasta 2025-01-02T00:00:00Z \
+  --zona-id DEMO-Z1 --variable pm25 --tipo-sensor particulas --datos sinteticos
 ```
+
+Omitir `--consulta` mantiene S01. `--granularidad`, `--variable` y
+`--tipo-sensor` requieren S03; pasarlos a S01 produce un error explícito.
+S03 usa `dia` si se omite `--granularidad`. `--limite` solo controla la tabla
+mostrada. El ejemplo S03 devuelve 3 lecturas, promedio `5.4068926667`, mínimo
+`-0.125000` y máximo `12.345678` para el período `2025-01-01T00:00:00Z`.
 
 Si falta soporte venv, se requiere `python3.12-venv` del administrador de
 Ubuntu, o una distribución local de Python equivalente; no se instala aquí.
