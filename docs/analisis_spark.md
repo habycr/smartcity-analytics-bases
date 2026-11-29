@@ -1,4 +1,4 @@
-# Análisis Spark de Javier: S01, S03, S04 y S06
+# Análisis Spark de Javier: S01, S03, S04, S06, S07 y S09
 
 ## Objetivo y alcance
 
@@ -12,7 +12,8 @@ Se revisaron el enunciado oficial (pp. 15–16) y la división del sprint 2
 a Javier. No hay discrepancia que cambie S03. Hora/día/mes es la concreción
 del plan y de esta tarea. Edward conserva ETL, fuentes, S02/S08; Dylan,
 Hadoop/Hive; Fabio, dashboard, S05/S10 y publicación. S04/S06/S07/S09 y el
-benchmark se desarrollan por bloques; S04 y S06 se documentan a continuación.
+benchmark se desarrollan por bloques; los seis análisis de Javier están
+implementados y documentados aquí. El benchmark permanece pendiente.
 
 ## Entrada e integridad
 
@@ -365,3 +366,194 @@ y una serie muy concentrada puede limitar paralelismo. S06 añade únicamente
 transformaciones a la validación S03. Es descripción histórica, no una
 predicción validada. Fuente, calidad y cobertura dependen de Edward; rutas y
 recursos de Dylan; Fabio debe representar NULL y los indicadores de cobertura.
+
+## S07: anomalías estadísticas por sensor
+
+**Pregunta:** ¿qué lecturas son atípicas respecto a la muestra seleccionada
+de su propio sensor? [S07.py](../spark/consultas/S07.py) conserva las diez
+columnas originales del contrato y todas las filas, incluidos duplicados.
+
+```python
+detectar_anomalias(
+    lecturas, *, umbral_z=3.0, min_observaciones=3,
+    desde=None, hasta=None, zona_id=None, variable=None, sintetico=None,
+    tipo_sensor=None,
+)
+```
+
+El umbral debe ser numérico, finito y positivo; el mínimo, entero >=2.
+Filtros `[desde,hasta)`, zonas y fechas externas conservan la semántica UTC.
+Se reutilizan `validar_lecturas` e `instante_utc`. El pequeño filtro interno
+sin agregación se comparte con S09; no cambia el contrato ni el ETL.
+
+La línea base separa `sensor_id`, zona, tipo, variable, unidad, fuente y
+naturaleza. Para n lecturas de cada grupo:
+
+```text
+media = sum(x_i)/n
+s = sqrt(sum((x_i-media)^2)/(n-1))       # desviación muestral
+z_i = (x_i-media)/s
+es_anomalia = abs(z_i) >= umbral_z
+```
+
+Son estadísticas **internas**: la candidata y los duplicados participan en su
+propia línea base, utilizando todos los instantes seleccionados. No hay una
+ventana causal, entrenamiento externo ni prevención de enmascaramiento por
+múltiples atípicos. No es una clasificación en línea de lecturas futuras.
+
+La media usa decimal(22,10), con redondeo nativo HALF_UP a diez decimales.
+Se resta a `valor` en decimal antes de convertir
+las diferencias a double; `stddev_samp` de esas diferencias es la misma
+desviación por invariancia ante traslación. El centrado evita perder cambios
+de una millonésima al convertir valores cercanos a 10^12 directamente a
+double. Desviación y Z-score siguen siendo aproximaciones de coma flotante.
+No se cambia el `valor` original decimal(18,6). Referencia:
+[stddev_samp de Spark](https://spark.apache.org/docs/4.0.1/api/python/reference/pyspark.sql/api/pyspark.sql.functions.stddev_samp.html).
+
+La salida agrega `cantidad_observaciones` (long), `media_grupo`
+(decimal(22,10)), `desviacion_estandar` y `z_score` (double), `es_anomalia`
+(boolean nullable), `estado`, `umbral_z` y `min_observaciones`.
+Con n menor al mínimo: estado `muestra_insuficiente`, Z y clasificación NULL.
+Con muestra suficiente y s=0: `grupo_constante`, también NULL. Una observación
+no evaluable no se etiqueta False. Si es evaluable: `evaluada`, booleano según
+el umbral inclusivo. Nunca se divide por cero. Orden por fecha, sensor, ID y
+resto de atributos originales para resolver empates; duplicados idénticos
+permanecen como filas idénticas, sin deduplicación implícita.
+
+El umbral predeterminado 3 es una heurística conservadora de tres desviaciones,
+no un límite ambiental ni una probabilidad validada. Sus supuestos de normalidad
+e independencia no se verifican automáticamente. El redondeo de la media y
+la precisión double pueden influir en clasificaciones muy próximas al umbral.
+En un Z-score interno con
+desviación muestral, el máximo posible es `(n-1)/sqrt(n)`; con n<=10 el umbral
+3 no puede detectar ni siquiera un único extremo. El mínimo 3 permite estimar
+estadísticos, pero no garantiza potencia de detección. Se reporta n para hacerlo
+visible. Umbrales y clasificación cerca del límite dependen de precisión double.
+
+**Una anomalía estadística no necesariamente es un evento ambiental peligroso.**
+Puede reflejar un fenómeno real, error de medición, fallo del sensor o una
+observación poco frecuente. S07 no genera alertas/incidentes, no elimina datos
+ni altera lecturas. Requiere revisión del dominio y de calidad junto a Edward.
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S07 \
+  --entrada spark/datos_muestra/anual_anomalias_sinteticas.jsonl --formato jsonl \
+  --zona-id DEMO-Z-ANOM --umbral-z 3 --min-observaciones 3
+```
+
+Las once filas sintéticas de esa zona son diez ceros y un 100. Se espera
+un candidato: `z=10/sqrt(11)≈3.0151134458`; s=`100/sqrt(11)`.
+Las pruebas verifican además [-1,0,1] (media 0, s=1), umbral exactamente 1,
+constantes, muestras pequeñas, negativos, duplicados, precisión y particiones.
+La validación es una acción; las ventanas y ordenamiento restantes son
+transformaciones. Cada grupo requiere distribuir/ordenar sus filas; sensores
+concentrados y líneas base muy largas deben evaluarse en el benchmark futuro.
+
+## S09: comparación anual con soporte temporal homólogo
+
+**Pregunta:** ¿cuánto cambia una variable entre períodos comparables de dos
+años sobre las mismas celdas observadas? [S09.py](../spark/consultas/S09.py):
+
+```python
+comparacion_anual(
+    lecturas, *, anio_base, anio_comparacion, perfil="mes", min_celdas=1,
+    zona_id=None, variable=None, sintetico=None, tipo_sensor=None,
+)
+```
+
+Años enteros 1..9999, base estrictamente anterior al comparado. `perfil` admite
+`mes` o `hora`; mínimo de celdas comunes entero >=1. Los años delimitan la
+población; S09 no admite `desde/hasta` ni la granularidad de S03. La CLI rechaza
+esos argumentos para evitar filtros asimétricos entre años. Se valida toda
+la entrada antes de seleccionar los años y dimensiones.
+
+**Homologación explícita:** se calcula una media decimal por año, mes,
+día del mes y hora UTC, separando zona, tipo, variable, unidad, fuente y
+naturaleza. Así una celda tiene una fila única, aunque haya varios sensores,
+frecuencias o duplicados. Se emparejan únicamente celdas con el mismo mes,
+día y hora, y las mismas dimensiones de serie. El join es uno a uno.
+No se convierten unidades ni se emparejan fuentes/zonas distintas.
+
+- `perfil=mes`: una comparación por mes; enero con enero, nunca con febrero.
+- `perfil=hora`: una comparación por mes y hora UTC del día; cada par conserva
+  además el mismo día del mes. No equivale a un perfil local por día de semana.
+
+Ambas medias comparadas se calculan **solo sobre celdas comunes**, con el
+mismo peso para cada celda. Esta decisión evita que el año con más frecuencia
+de envío pese más. No son los promedios de todas las lecturas ni de años
+completos. Se conservan conteos originales totales y usados para mostrarlo.
+Por ejemplo, base días 1,2,3 con valores 10,100,30 y comparado días 1,3 con
+20,60 produce medias comparadas 20 y 40 sobre días 1 y 3; el 100 no tiene par.
+
+```text
+promedio_base = media de medias horarias comunes del año base
+promedio_comparacion = media de medias horarias comunes del año posterior
+variacion_absoluta = promedio_comparacion - promedio_base
+variacion_porcentual = 100 * variacion_absoluta / promedio_base
+```
+
+Base cero implica porcentaje NULL; no se sustituye por cero. El denominador
+conserva su signo. Medias decimal(26,14), diferencia decimal(27,14), porcentaje
+decimal(38,10), con redondeo HALF_UP nativo a esas escalas. Ningún valor medido
+pasa por float. Fracciones de cobertura sí son double.
+
+La salida identifica las seis dimensiones de serie, `mes`, `hora` (NULL en
+perfil mensual), `anio_base`, `anio_comparacion`, `perfil`, `min_celdas` y:
+
+| Columnas | Significado |
+|---|---|
+| `celdas_base/comparacion`, `dias_base/comparacion` | Disponibilidad antes de intersectar años |
+| `lecturas_totales_base/comparacion` | Filas originales en esos períodos |
+| `primer_instante_base/comparacion`, `ultimo_instante_base/comparacion` | Límites observados, no supuestos |
+| `cantidad_celdas_comunes`, `dias_comunes` | Soporte temporal compartido |
+| `cantidad_lecturas_base/comparacion` | Filas usadas dentro de celdas comunes |
+| `celdas_esperadas_base/comparacion` | Horas calendario del mes, o días del mes para un perfil horario |
+| `cobertura_coincidente_base/comparacion` | Celdas comunes / celdas esperadas de cada año |
+| `comparable`, `estado` | Elegibilidad mínima y calidad de cobertura |
+| `promedio_base/comparacion`, `variacion_absoluta/porcentual` | Indicadores sobre soporte común |
+
+Los conteos son long y los campos calendario/parámetros, enteros. Se ordena
+por mes, hora y dimensiones de serie. `sin_anio_base`, `sin_anio_comparacion`,
+`sin_celdas_comunes` y `cobertura_insuficiente` conservan cobertura, pero todos
+los indicadores comparados son NULL. No se genera una comparación ficticia.
+Si no existen filas de ninguno de los años seleccionados, la salida es vacía
+con esquema estable. Los ceros de conteo representan ausencia, no mediciones.
+
+Con soporte suficiente, estado `completa` únicamente si todas las celdas
+esperadas de ambos años están presentes y emparejadas; en otro caso `parcial`.
+Un mínimo 1 permite un contraste descriptivo de una celda, **no** validar
+representatividad mensual/anual. `comparable=true` significa mismo soporte
+parcial suficiente para el mínimo solicitado; no que sean años completos.
+Igual conteo de registros jamás se usa para inferir igual cobertura.
+El 29 de febrero queda sin pareja si el otro año no es bisiesto y se refleja
+en disponibilidad y denominadores. No se reasigna al día 28.
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S09 \
+  --entrada spark/datos_muestra/anual_anomalias_sinteticas.jsonl --formato jsonl \
+  --anio-base 2025 --anio-comparacion 2026 --perfil-anual mes \
+  --zona-id DEMO-Z1 --variable pm25 --datos sinteticos
+```
+
+En la muestra, tres celdas de enero tienen medias 1,2,3 frente a 2,4,6:
+promedios 2 y 4, variación 2 y 100%, estado parcial, cobertura 3/744 por año.
+Con `--perfil-anual hora`, la hora 0 tiene cobertura 3/31 del perfil.
+Son **datos inventados de dos años**, no un segundo año real descargado.
+Las pruebas incluyen SQL independiente, bisiesto, cobertura desigual,
+ausencias, variaciones, ceros, dimensiones, duplicados, precisión y particiones.
+
+La validación es una acción; agregaciones horarias, joins de catálogo/pares,
+estadísticas y sort son transformaciones perezosas. El filtrado de años puede
+aprovechar particiones de Edward/Dylan en curated, pero primero se valida toda
+la entrada recibida. Shuffles, joins y reutilización sin persistencia deben
+medirse con la instantánea final. No se afirma escalabilidad desde local[2].
+
+Para integrar con Fabio hay que mostrar perfil, meses/horas, soporte usado,
+estado y cobertura junto a la variación. Las mismas celdas no controlan
+estacionalidad intradiaria, festivos, días de semana, cambios del catálogo
+o condiciones ambientales; tampoco prueban causalidad. Edward debe entregar
+fuentes, calidad y años reales suficientes; Dylan, catálogos estables y HDFS.
+Las seis consultas de Javier están implementadas; persisten como trabajo
+pendiente el millón de registros, el benchmark Spark/MongoDB, optimización
+basada en mediciones y la comparación tecnológica. Evidencia del bloque B:
+[RESULTADOS_S07_S09.md](../spark/pruebas/RESULTADOS_S07_S09.md).

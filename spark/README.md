@@ -1,10 +1,10 @@
-# Spark: S01, S03, S04 y S06
+# Spark: S01, S03, S04, S06, S07 y S09
 
 Analítica de Javier, sprint 2. Incluye S01 («Sensores que generan más
 información», medida en **cantidad de lecturas**) y S03 (evolución temporal
 por hora, día o mes UTC). El ETL, conectores, Hadoop, dashboard, benchmark
-y los demás análisis conservan su alcance pendiente. S04 y S06 amplían la
-analítica con correlación alineada y tendencias con cobertura calendario.
+y la comparación de rendimiento conservan su alcance pendiente. S04/S06 añaden
+correlación y tendencias; S07/S09, anomalías y comparación anual con cobertura.
 
 ## Base y alcance documental
 
@@ -240,9 +240,7 @@ Las ocho filas son fijas, sin aleatoriedad, totalmente inventadas, con prefijos
 Las pruebas de datos mixtos cambian etiquetas solo en memoria; no acreditan
 observaciones reales. Las pruebas históricas del sprint 1 no se modifican.
 
-## Coordinación pendiente
-
-### S04 y S06
+## S04 y S06
 
 Las funciones públicas `correlacion_variables` y `tendencias_temporales` viven
 en `spark/consultas/S04.py` y `S06.py`. Reutilizan S03 y el contrato vigente.
@@ -269,6 +267,40 @@ S01 sigue siendo predeterminada. Los argumentos exclusivos de cada consulta
 se rechazan en las otras. Detalles matemáticos y esquemas en
 [analisis_spark.md](../docs/analisis_spark.md); evidencia del bloque en
 [RESULTADOS_S04_S06.md](pruebas/RESULTADOS_S04_S06.md).
+
+## S07 y S09
+
+S07 (`detectar_anomalias`) conserva cada lectura y añade tamaño, media,
+desviación muestral, Z-score y clasificación. Usa `--umbral-z` (3 por defecto)
+y `--min-observaciones` (3); conserva los filtros de lecturas. Los grupos
+constantes o insuficientes tienen clasificación NULL. No genera alertas ni
+modifica los valores. El umbral es estadístico, no un límite ambiental.
+
+S09 (`comparacion_anual`) exige `--anio-base` y `--anio-comparacion`, con el
+segundo posterior. `--perfil-anual mes|hora` y `--min-celdas` (1 por defecto)
+controlan las comparaciones de celdas UTC comunes. Reporta disponibilidad y
+cobertura; no compara promedios de años con meses diferentes. No admite
+`--desde`, `--hasta` ni `--granularidad`; esos argumentos se rechazan.
+
+La segunda muestra tiene 23 filas completamente sintéticas: doce de dos años
+para contraste anual y once para anomalías, en fuentes y zonas separadas.
+
+```bash
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S07 \
+  --entrada spark/datos_muestra/anual_anomalias_sinteticas.jsonl --formato jsonl \
+  --zona-id DEMO-Z-ANOM --umbral-z 3
+/tmp/smartcity-spark-venv/bin/python -m spark.cli --consulta S09 \
+  --entrada spark/datos_muestra/anual_anomalias_sinteticas.jsonl --formato jsonl \
+  --anio-base 2025 --anio-comparacion 2026 --zona-id DEMO-Z1 --variable pm25
+```
+
+Se espera una lectura atípica en el primer ejemplo; el segundo devuelve medias
+2 y 4, variación 2 y 100%, con cobertura parcial de solo tres horas en enero.
+Los esquemas y límites estadísticos están en la guía de análisis; resultados
+reales en [RESULTADOS_S07_S09.md](pruebas/RESULTADOS_S07_S09.md).
+La CLI conserva S01 predeterminada y rechaza parámetros no aplicables en las seis.
+
+## Coordinación pendiente
 
 - **Edward:** aprobar/revisar esta propuesta, representación del ID y decimal,
   normalización UTC, política de nulos/duplicados/revisiones, reporte de calidad,
