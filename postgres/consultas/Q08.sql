@@ -1,8 +1,7 @@
--- Q08 | Ranking de zonas monitoreadas por número de sensores.
-SELECT u.nombre_zona,
-       COUNT(s.id_sensor) AS cantidad_sensores
-FROM public.ubicacion u
-INNER JOIN public.sensor s
-    ON u.id_ubicacion = s.id_ubicacion
-GROUP BY u.id_ubicacion, u.nombre_zona
-ORDER BY cantidad_sensores DESC;
+-- Q08 | Ranking de zonas monitoreadas.
+SELECT id_ubicacion,
+       nombre_zona,
+       cantidad_sensores
+FROM public.vw_resumen_sensores_ubicacion
+WHERE cantidad_sensores > 0
+ORDER BY cantidad_sensores DESC, id_ubicacion;
