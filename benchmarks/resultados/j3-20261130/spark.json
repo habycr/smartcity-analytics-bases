@@ -1,0 +1,926 @@
+[
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-base-1-156bfc6a7e2f",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "base",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T08:57:04.387463Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7397036032
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-base-1.txt",
+    "segundos": {
+      "lectura_validacion": 8.898404403999848,
+      "procesamiento": 1.6500951620000706,
+      "escritura": 0.600455921000048,
+      "total": 11.148955486999967
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-shuffle2-1-cd3f482c0bbf",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "shuffle2",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T08:57:21.481434Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7268986880
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-shuffle2-1.txt",
+    "segundos": {
+      "lectura_validacion": 8.326853868999933,
+      "procesamiento": 1.2528188470000714,
+      "escritura": 0.11902507900003911,
+      "total": 9.698697795000044
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-shuffle2-2-6588985301b0",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "shuffle2",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T08:57:38.523194Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7305801728
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-shuffle2-2.txt",
+    "segundos": {
+      "lectura_validacion": 8.36300211300022,
+      "procesamiento": 1.2169490629999018,
+      "escritura": 0.1103946969997196,
+      "total": 9.690345872999842
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-base-2-b5e43b01be56",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "base",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T08:57:55.472914Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7321792512
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-base-2.txt",
+    "segundos": {
+      "lectura_validacion": 7.830135993000113,
+      "procesamiento": 1.275556936999692,
+      "escritura": 0.22493981800016627,
+      "total": 9.330632747999971
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-base-3-f7b9cf879ef1",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "base",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T08:58:12.096812Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7352102912
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-base-3.txt",
+    "segundos": {
+      "lectura_validacion": 7.741361040000356,
+      "procesamiento": 1.2136559839996153,
+      "escritura": 0.20225034200029768,
+      "total": 9.15726736600027
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-shuffle2-3-e16ad31650b1",
+    "tecnologia": "Spark",
+    "consulta": "sensores",
+    "variante": "shuffle2",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T08:58:28.545415Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7348166656
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-sensores-shuffle2-3.txt",
+    "segundos": {
+      "lectura_validacion": 7.7280658380000204,
+      "procesamiento": 1.1439808019999873,
+      "escritura": 0.09271088700006658,
+      "total": 8.964757527000074
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-base-1-41dc422b586d",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "base",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T08:59:05.932128Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7244144640
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-base-1.txt",
+    "segundos": {
+      "lectura_validacion": 7.731966208999893,
+      "procesamiento": 2.5531871050002337,
+      "escritura": 0.5506178259997796,
+      "total": 10.835771139999906
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-shuffle2-1-d85027e813ee",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "shuffle2",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T08:59:23.710527Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7228350464
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-shuffle2-1.txt",
+    "segundos": {
+      "lectura_validacion": 7.863632981000137,
+      "procesamiento": 1.9413066659999458,
+      "escritura": 0.21032748500010712,
+      "total": 10.01526713200019
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-shuffle2-2-fdd12a6773d9",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "shuffle2",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T08:59:41.466135Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7243124736
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-shuffle2-2.txt",
+    "segundos": {
+      "lectura_validacion": 7.8291596760000175,
+      "procesamiento": 1.9429258820000541,
+      "escritura": 0.23998805000019274,
+      "total": 10.012073608000264
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-base-2-be7ff2d61fe8",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "base",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T08:59:59.188744Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7176151040
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-base-2.txt",
+    "segundos": {
+      "lectura_validacion": 7.698721977999867,
+      "procesamiento": 1.953505676000077,
+      "escritura": 0.29907081500005006,
+      "total": 9.951298468999994
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-base-3-62a1df67c985",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "base",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T09:00:17.490972Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7106166784
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 8,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-base-3.txt",
+    "segundos": {
+      "lectura_validacion": 7.748500245000287,
+      "procesamiento": 1.8923944799998935,
+      "escritura": 0.3199823859999924,
+      "total": 9.960877111000173
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-shuffle2-3-f34b2df92846",
+    "tecnologia": "Spark",
+    "consulta": "diaria",
+    "variante": "shuffle2",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T09:00:35.446474Z",
+    "version_motor": "4.0.1",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 7182307328
+    },
+    "configuracion": {
+      "master": "local[2]",
+      "shuffle_partitions": 2,
+      "aqe": false,
+      "zona_horaria": "UTC",
+      "ansi": true,
+      "cache_fases": "MEMORY_AND_DISK en entrada y salida; liberada entre repeticiones",
+      "particiones_entrada": 3,
+      "formato_salida": "JSONL distribuido"
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/spark-diaria-shuffle2-3.txt",
+    "segundos": {
+      "lectura_validacion": 7.863366386000052,
+      "procesamiento": 1.781583056999807,
+      "escritura": 0.19587104299989733,
+      "total": 9.840820485999757
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "equivalencia_previa": true,
+      "resultado": true
+    },
+    "advertencias": [
+      "JVM y cachés del SO calientes/no controladas; arranque excluido",
+      "Las fases usan materializaciones intermedias; no suman el costo de huellas/planes",
+      "Lectura incluye parseo, validación y caché; procesamiento repite validación sobre caché"
+    ],
+    "errores": []
+  }
+]

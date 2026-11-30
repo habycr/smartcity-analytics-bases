@@ -1,0 +1,110 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "smartcity_demo_1M.lecturas",
+          "parsedQuery": {},
+          "indexFilterSet": false,
+          "queryHash": "31B22350",
+          "planCacheShapeHash": "31B22350",
+          "planCacheKey": "0C50ECF0",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "GROUP",
+              "planNodeId": 3,
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "planNodeId": 1,
+                "filter": {},
+                "direction": "forward"
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s8 env: {  }",
+              "stages": "[3] project [s8 = newObj(\"_id\", s5, \"cantidad_lecturas\", s7)] \n[3] project [s7 = (convert ( s6, int32) ?: s6)] \n[3] group [s5] [s6 = count()] spillSlots[s4] mergingExprs[sum(s4)] \n[3] project [s5 = (s1 ?: null)] \n[1] scan s2 s3 none none none none none none lowPriority [s1 = sensor_id] @\"a3dfe78d-2b0d-446d-b2ec-648942ef45eb\" true false "
+            }
+          },
+          "rejectedPlans": []
+        }
+      }
+    },
+    {
+      "$project": {
+        "cantidad_lecturas": true,
+        "sensor_id": "$_id",
+        "_id": false
+      }
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "cantidad_lecturas": -1,
+          "sensor_id": 1
+        }
+      }
+    }
+  ],
+  "queryShapeHash": "15DB1809BEB2698C463D19C136091119755020E0BE544DE80691BB5C04DC1955",
+  "serverInfo": {
+    "host": "javier-HP-Laptop-15-dy2xxx",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "lecturas",
+    "pipeline": [
+      {
+        "$match": {}
+      },
+      {
+        "$group": {
+          "_id": "$sensor_id",
+          "cantidad_lecturas": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "sensor_id": "$_id",
+          "cantidad_lecturas": 1
+        }
+      },
+      {
+        "$sort": {
+          "cantidad_lecturas": -1,
+          "sensor_id": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "collation": {
+      "locale": "simple"
+    },
+    "$db": "smartcity_demo_1M"
+  },
+  "ok": 1.0
+}

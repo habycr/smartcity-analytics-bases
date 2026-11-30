@@ -1,0 +1,494 @@
+[
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-existentes-1-0e0e9b6ac895",
+    "tecnologia": "MongoDB",
+    "consulta": "sensores",
+    "variante": "indices_existentes",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T09:01:20.084449Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8527052800
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-sensores-indices_existentes-1.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 0.2795327650001127
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-existentes-2-057a518783c8",
+    "tecnologia": "MongoDB",
+    "consulta": "sensores",
+    "variante": "indices_existentes",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T09:01:20.382053Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8518418432
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-sensores-indices_existentes-2.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 0.2938443780003581
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "sensores-existentes-3-bf6f49e500d3",
+    "tecnologia": "MongoDB",
+    "consulta": "sensores",
+    "variante": "indices_existentes",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T09:01:20.685895Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8517451776
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 129,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 129,
+      "sumas_sha256": [
+        "1151303357130612589128",
+        "1165799392272004605096",
+        "1157018394636454813876",
+        "1197470581792700592963"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-sensores-indices_existentes-3.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 0.3017232319998584
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-existentes-1-46be764f274d",
+    "tecnologia": "MongoDB",
+    "consulta": "diaria",
+    "variante": "indices_existentes",
+    "repeticion": 1,
+    "fecha_utc": "2026-11-30T09:01:26.108493Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8544190464
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-diaria-indices_existentes-1.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 5.420437684999797
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-existentes-2-429bb5b9d3e1",
+    "tecnologia": "MongoDB",
+    "consulta": "diaria",
+    "variante": "indices_existentes",
+    "repeticion": 2,
+    "fecha_utc": "2026-11-30T09:01:31.453223Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8562565120
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-diaria-indices_existentes-2.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 5.3427598329999455
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  },
+  {
+    "version_contrato": "smartcity.benchmark.v1",
+    "run_id": "diaria-existentes-3-cdc01350e8d5",
+    "tecnologia": "MongoDB",
+    "consulta": "diaria",
+    "variante": "indices_existentes",
+    "repeticion": 3,
+    "fecha_utc": "2026-11-30T09:01:36.797380Z",
+    "version_motor": "8.0.34",
+    "entorno": {
+      "python": "3.12.3",
+      "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+      "cpu_logicas": 8,
+      "memoria_total_bytes": 16394727424,
+      "cpu_modelo": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "memoria_disponible_bytes": 8556367872
+    },
+    "configuracion": {
+      "indices": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        }
+      ],
+      "allowDiskUse": true,
+      "collation": "simple",
+      "formato_salida": "JSONL cliente",
+      "escrituras_bd": false
+    },
+    "registros_entrada": 1000008,
+    "cantidad_resultados": 39644,
+    "snapshot_id": "mongo-demo1m-20261130",
+    "sha256_archivo": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+    "huella_entrada": {
+      "filas": 1000008,
+      "sumas_sha256": [
+        "9222557089634457528843239",
+        "9224373773122239731543362",
+        "9223287099278471466854661",
+        "9219367680596535130080694"
+      ]
+    },
+    "huella_resultado": {
+      "filas": 39644,
+      "sumas_sha256": [
+        "368312974985846764190109",
+        "365545377912879750250491",
+        "365120174405251921250814",
+        "367127227397370310749346"
+      ]
+    },
+    "filtros": {
+      "desde": null,
+      "hasta": null,
+      "sintetico": null,
+      "tipo_sensor": null,
+      "variable": null,
+      "zona_id": null
+    },
+    "plan": "benchmarks/resultados/j3-20261130/planes/mongo-diaria-indices_existentes-3.json",
+    "segundos": {
+      "lectura_validacion": null,
+      "procesamiento": null,
+      "escritura": null,
+      "total": 5.34202135500027
+    },
+    "alcance_medicion": "pipeline_completo_jsonl",
+    "estado": "OK",
+    "validacion": {
+      "poblacion": true,
+      "resultado_entre_repeticiones": true,
+      "equivalencia_spark": "PENDIENTE_COMPARADOR"
+    },
+    "advertencias": [
+      "Lectura+cálculo+red+normalización+huella+escritura medidas conjuntamente",
+      "Validación de población y explain fuera del tiempo; caché servidor/SO no controlada",
+      "Promedio Decimal128 normalizado HALF_UP a escala 10 en el cliente"
+    ],
+    "errores": []
+  }
+]
