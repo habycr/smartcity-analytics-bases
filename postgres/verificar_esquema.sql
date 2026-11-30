@@ -1,29 +1,46 @@
--- Comprobación de estructura de PostgreSQL 16; lectura sin efectos secundarios.
-SELECT table_name FROM information_schema.tables
-WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
-  AND table_name IN ('ubicacion', 'categoria_sensor', 'tipo_sensor',
-                     'organismo_responsable', 'usuario', 'sensor',
-                     'variable_medicion', 'medicion')
+
+-- Verificación del esquema PostgreSQL.
+
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+AND table_type = 'BASE TABLE';
+
+-- Llaves primarias y foráneas.
+
+SELECT table_name, constraint_name, constraint_type
+FROM information_schema.table_constraints
+WHERE table_schema = 'public'
+AND constraint_type IN ('PRIMARY KEY', 'FOREIGN KEY')
 ORDER BY table_name;
 
-SELECT tc.table_name, tc.constraint_name, tc.constraint_type
-FROM information_schema.table_constraints tc
-WHERE tc.table_schema = 'public'
-  AND tc.table_name IN ('ubicacion', 'categoria_sensor', 'tipo_sensor',
-                        'organismo_responsable', 'usuario', 'sensor',
-                        'variable_medicion', 'medicion')
-ORDER BY tc.table_name, tc.constraint_type, tc.constraint_name;
+-- Vistas.
 
-SELECT table_name, column_name, data_type, is_nullable
-FROM information_schema.columns
-WHERE table_schema = 'public' AND
-      (table_name, column_name) IN
-      (('sensor', 'fecha_instalacion'), ('sensor', 'estado'),
-       ('organismo_responsable', 'responsable'), ('usuario', 'apellido2'))
-ORDER BY table_name, column_name;
+SELECT viewname
+FROM pg_views
+WHERE schemaname = 'public';
 
--- Controles automáticos: lanzan error si faltan tablas, PK o FK.
-DO $test$
+-- Vistas materializadas.
+
+SELECT matviewname, ispopulated
+FROM pg_matviews
+WHERE schemaname = 'public';
+
+-- Funciones y procedimientos almacenados.
+
+SELECT routine_name, routine_type
+FROM information_schema.routines
+WHERE routine_schema = 'public';
+
+-- Triggers.
+
+SELECT trigger_name, event_object_table, event_manipulation
+FROM information_schema.triggers
+WHERE trigger_schema = 'public';
+
+-- Verificación automática.
+
+DO $$
 DECLARE
     n_tablas INT;
     n_pk INT;
@@ -31,29 +48,45 @@ DECLARE
 BEGIN
     SELECT COUNT(*) INTO n_tablas
     FROM information_schema.tables
-    WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
-      AND table_name IN ('ubicacion', 'categoria_sensor', 'tipo_sensor',
-                         'organismo_responsable', 'usuario', 'sensor',
-                         'variable_medicion', 'medicion');
+    WHERE table_schema = 'public'
+    AND table_type = 'BASE TABLE';
 
     SELECT COUNT(*) INTO n_pk
     FROM information_schema.table_constraints
-    WHERE table_schema = 'public' AND constraint_type = 'PRIMARY KEY'
-      AND table_name IN ('ubicacion', 'categoria_sensor', 'tipo_sensor',
-                         'organismo_responsable', 'usuario', 'sensor',
-                         'variable_medicion', 'medicion');
+    WHERE table_schema = 'public'
+    AND constraint_type = 'PRIMARY KEY';
 
     SELECT COUNT(*) INTO n_fk
     FROM information_schema.table_constraints
-    WHERE table_schema = 'public' AND constraint_type = 'FOREIGN KEY'
-      AND table_name IN ('ubicacion', 'categoria_sensor', 'tipo_sensor',
-                         'organismo_responsable', 'usuario', 'sensor',
-                         'variable_medicion', 'medicion');
+    WHERE table_schema = 'public'
+    AND constraint_type = 'FOREIGN KEY';
 
-    IF n_tablas <> 8 OR n_pk <> 8 OR n_fk <> 6 THEN
-        RAISE EXCEPTION 'Esquema incompleto: tablas=%, PK=%, FK=% (esperado 8/8/6)',
-            n_tablas, n_pk, n_fk;
+    IF n_tablas <> 9 OR n_pk <> 9 OR n_fk <> 7 THEN
+        RAISE EXCEPTION 'Esquema incompleto';
     END IF;
-    RAISE NOTICE 'OK: % tablas, % PK, % FK', n_tablas, n_pk, n_fk;
+
+    IF to_regclass('public.vw_resumen_sensores_ubicacion') IS NULL
+       OR to_regclass('public.vw_mediciones_detalladas') IS NULL
+       OR to_regclass('public.mv_resumen_mediciones_diarias') IS NULL THEN
+        RAISE EXCEPTION 'Faltan vistas';
+    END IF;
+
+    IF to_regprocedure('public.fn_registrar_cambio_estado()') IS NULL
+       OR to_regprocedure('public.fn_actividad_sensores(varchar,timestamptz,timestamptz)') IS NULL
+       OR to_regprocedure('public.sp_cambiar_estado_sensor(varchar,varchar)') IS NULL THEN
+        RAISE EXCEPTION 'Faltan funciones o procedimientos';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM information_schema.triggers
+        WHERE trigger_schema = 'public'
+        AND event_object_table = 'sensor'
+        AND trigger_name = 'trg_cambio_estado_sensor'
+    ) THEN
+        RAISE EXCEPTION 'Falta el trigger';
+    END IF;
+
+    RAISE NOTICE 'Esquema correcto';
 END;
-$test$;
+$$;
