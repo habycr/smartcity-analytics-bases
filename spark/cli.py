@@ -13,7 +13,7 @@ from spark.consultas.S09 import comparacion_anual
 from spark.entrada import leer_lecturas
 
 
-def main() -> None:
+def crear_parser(*, exportacion=False):
     parser = argparse.ArgumentParser(description="Analítica Spark UTC: S01, S03, S04, S06, S07 y S09")
     parser.add_argument("--consulta", choices=("S01", "S03", "S04", "S06", "S07", "S09"), default="S01")
     parser.add_argument("--entrada", required=True)
@@ -40,9 +40,13 @@ def main() -> None:
     parser.add_argument("--perfil-anual", choices=("mes", "hora"), help="S09: por defecto mes")
     parser.add_argument("--min-celdas", type=int, help="S09: mínimo de celdas comunes, por defecto 1")
     parser.add_argument("--master", default="local[2]")
-    parser.add_argument("--limite", type=int, default=20, help="Filas mostradas, no limita el análisis")
-    args = parser.parse_args()
-    if args.limite < 1:
+    if not exportacion:
+        parser.add_argument("--limite", type=int, default=20, help="Filas mostradas, no limita el análisis")
+    return parser
+
+
+def validar_argumentos(parser, args):
+    if getattr(args, "limite", 20) < 1:
         parser.error("--limite debe ser positivo")
     aplicables = {"granularidad": ("S03", "S04", "S06"), "variable": ("S03", "S06", "S07", "S09"),
                   "tipo_sensor": ("S03", "S06", "S07", "S09"), "ventana_periodos": ("S06",),
@@ -59,6 +63,48 @@ def main() -> None:
         parser.error("S04 requiere --variable-x y --variable-y")
     if args.consulta == "S09" and (args.anio_base is None or args.anio_comparacion is None):
         parser.error("S09 requiere --anio-base y --anio-comparacion")
+
+
+def ejecutar_consulta(lecturas, args):
+    filtros = dict(
+        desde=args.desde, hasta=args.hasta, zona_id=args.zona_id,
+        sintetico={"todos": None, "reales": False, "sinteticos": True}[args.datos],
+    )
+    if args.consulta in ("S03", "S06"):
+        funcion = evolucion_temporal if args.consulta == "S03" else tendencias_temporales
+        extras = {} if args.consulta == "S03" else {"ventana_periodos": args.ventana_periodos if args.ventana_periodos is not None else 3}
+        resultado = funcion(
+            lecturas, granularidad=args.granularidad or "dia",
+            variable=args.variable, tipo_sensor=args.tipo_sensor, **extras, **filtros,
+        )
+    elif args.consulta == "S04":
+        resultado = correlacion_variables(
+            lecturas, variable_x=args.variable_x, variable_y=args.variable_y,
+            unidad_x=args.unidad_x, unidad_y=args.unidad_y,
+            tipo_sensor_x=args.tipo_sensor_x, tipo_sensor_y=args.tipo_sensor_y,
+            granularidad=args.granularidad or "dia",
+            min_pares=args.min_pares if args.min_pares is not None else 3, **filtros,
+        )
+    elif args.consulta == "S07":
+        resultado = detectar_anomalias(
+            lecturas, variable=args.variable, tipo_sensor=args.tipo_sensor,
+            umbral_z=args.umbral_z if args.umbral_z is not None else 3,
+            min_observaciones=args.min_observaciones if args.min_observaciones is not None else 3, **filtros)
+    elif args.consulta == "S09":
+        resultado = comparacion_anual(
+            lecturas, anio_base=args.anio_base, anio_comparacion=args.anio_comparacion,
+            perfil=args.perfil_anual or "mes", min_celdas=args.min_celdas if args.min_celdas is not None else 1,
+            zona_id=args.zona_id, variable=args.variable, tipo_sensor=args.tipo_sensor,
+            sintetico=filtros["sintetico"])
+    else:
+        resultado = sensores_mas_informacion(lecturas, **filtros)
+    return resultado
+
+
+def main() -> None:
+    parser = crear_parser()
+    args = parser.parse_args()
+    validar_argumentos(parser, args)
     sesion = (SparkSession.builder.appName(f"SmartCity-{args.consulta}").master(args.master)
               .config("spark.sql.session.timeZone", "UTC")
               .config("spark.sql.timestampType", "TIMESTAMP_LTZ")
@@ -66,38 +112,7 @@ def main() -> None:
               .getOrCreate())
     try:
         lecturas = leer_lecturas(sesion, args.entrada, args.formato)
-        filtros = dict(
-            desde=args.desde, hasta=args.hasta, zona_id=args.zona_id,
-            sintetico={"todos": None, "reales": False, "sinteticos": True}[args.datos],
-        )
-        if args.consulta in ("S03", "S06"):
-            funcion = evolucion_temporal if args.consulta == "S03" else tendencias_temporales
-            extras = {} if args.consulta == "S03" else {"ventana_periodos": args.ventana_periodos if args.ventana_periodos is not None else 3}
-            resultado = funcion(
-                lecturas, granularidad=args.granularidad or "dia",
-                variable=args.variable, tipo_sensor=args.tipo_sensor, **extras, **filtros,
-            )
-        elif args.consulta == "S04":
-            resultado = correlacion_variables(
-                lecturas, variable_x=args.variable_x, variable_y=args.variable_y,
-                unidad_x=args.unidad_x, unidad_y=args.unidad_y,
-                tipo_sensor_x=args.tipo_sensor_x, tipo_sensor_y=args.tipo_sensor_y,
-                granularidad=args.granularidad or "dia",
-                min_pares=args.min_pares if args.min_pares is not None else 3, **filtros,
-            )
-        elif args.consulta == "S07":
-            resultado = detectar_anomalias(
-                lecturas, variable=args.variable, tipo_sensor=args.tipo_sensor,
-                umbral_z=args.umbral_z if args.umbral_z is not None else 3,
-                min_observaciones=args.min_observaciones if args.min_observaciones is not None else 3, **filtros)
-        elif args.consulta == "S09":
-            resultado = comparacion_anual(
-                lecturas, anio_base=args.anio_base, anio_comparacion=args.anio_comparacion,
-                perfil=args.perfil_anual or "mes", min_celdas=args.min_celdas if args.min_celdas is not None else 1,
-                zona_id=args.zona_id, variable=args.variable, tipo_sensor=args.tipo_sensor,
-                sintetico=filtros["sintetico"])
-        else:
-            resultado = sensores_mas_informacion(lecturas, **filtros)
+        resultado = ejecutar_consulta(lecturas, args)
         resultado.show(args.limite, truncate=False)
     except ValueError as exc:
         parser.error(str(exc))

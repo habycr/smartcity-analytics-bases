@@ -1,0 +1,71 @@
+[
+  {
+    "caso": "S01",
+    "exitcode": 0,
+    "filas": 3,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "S03",
+    "exitcode": 0,
+    "filas": 13,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "S04",
+    "exitcode": 0,
+    "filas": 2,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "S06",
+    "exitcode": 0,
+    "filas": 13,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "S07",
+    "exitcode": 0,
+    "filas": 23,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "S09",
+    "exitcode": 0,
+    "filas": 3,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "real-S03",
+    "exitcode": 0,
+    "filas": 39644,
+    "parquet_valores_verificados": true,
+    "jsonl_valores_verificados": true
+  },
+  {
+    "caso": "sin-variables",
+    "exitcode": 2,
+    "resultado": "RECHAZO_ESPERADO"
+  },
+  {
+    "caso": "run-invalido",
+    "exitcode": 2,
+    "resultado": "RECHAZO_ESPERADO"
+  },
+  {
+    "caso": "sobrescritura",
+    "exitcode": 2,
+    "resultado": "RECHAZO_ESPERADO"
+  },
+  {
+    "caso": "parametro-inaplicable",
+    "exitcode": 2,
+    "resultado": "RECHAZO_ESPERADO"
+  }
+]

@@ -13,7 +13,8 @@ a Javier. No hay discrepancia que cambie S03. Hora/día/mes es la concreción
 del plan y de esta tarea. Edward conserva ETL, fuentes, S02/S08; Dylan,
 Hadoop/Hive; Fabio, dashboard, S05/S10 y publicación. S04/S06/S07/S09 y el
 benchmark se desarrollan por bloques; los seis análisis de Javier están
-implementados y documentados aquí. El benchmark permanece pendiente.
+implementados y documentados aquí. El [benchmark J3](../benchmarks/RESULTADOS_J3.md)
+ya midió Spark/MongoDB sobre 1.000.008 filas; PostgreSQL/Hive quedan pendientes.
 
 ## Entrada e integridad
 
@@ -223,9 +224,10 @@ acredita observaciones reales de temperatura ni fuentes reales adicionales.
   Spark). No promediar promedios de períodos sin sus conteos ni fusionar
   unidades/fuentes sin una política explícita.
 
-Falta validar con al menos un millón de registros realmente procesados y los
-tamaños/fuentes exigidos, registrar plan/recursos y medir lectura, procesamiento
-y escritura. Las pruebas locales no acreditan escalabilidad, rendimiento,
+J3 validó el procesamiento de 1.000.008 filas, 341.318.548 bytes JSONL sin
+compresión y planes/recursos/fases medidos en local[2]. Dos fuentes
+independientes y la integración multinodo siguen pendientes. Las pruebas
+pequeñas de este análisis no acreditan por sí mismas escalabilidad, rendimiento,
 cobertura temporal ni integración entre motores. Resultados reales de esta
 fase: [RESULTADOS_S03.md](../spark/pruebas/RESULTADOS_S03.md).
 
@@ -553,7 +555,9 @@ estado y cobertura junto a la variación. Las mismas celdas no controlan
 estacionalidad intradiaria, festivos, días de semana, cambios del catálogo
 o condiciones ambientales; tampoco prueban causalidad. Edward debe entregar
 fuentes, calidad y años reales suficientes; Dylan, catálogos estables y HDFS.
-Las seis consultas de Javier están implementadas; persisten como trabajo
-pendiente el millón de registros, el benchmark Spark/MongoDB, optimización
-basada en mediciones y la comparación tecnológica. Evidencia del bloque B:
+Las seis consultas de Javier están implementadas. J3 midió el millón existente,
+verificó equivalencia con MongoDB y ensayó shuffle=8/2 sin mejora de mediana
+total; [matriz tecnológica](comparacion_tecnologica.md). J4 publica salidas con
+run_id según [contrato propuesto](contrato_salidas_spark.md). Quedan curated,
+dos fuentes, años suficientes y consumo integrado por Fabio. Evidencia S07/S09:
 [RESULTADOS_S07_S09.md](../spark/pruebas/RESULTADOS_S07_S09.md).

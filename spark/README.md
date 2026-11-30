@@ -2,8 +2,10 @@
 
 Analítica de Javier, sprint 2. Incluye S01 («Sensores que generan más
 información», medida en **cantidad de lecturas**) y S03 (evolución temporal
-por hora, día o mes UTC). El ETL, conectores, Hadoop, dashboard, benchmark
-y la comparación de rendimiento conservan su alcance pendiente. S04/S06 añaden
+por hora, día o mes UTC). El ETL, conectores, Hadoop y dashboard conservan su
+alcance de integración pendiente. [J3](../benchmarks/README.md) implementa los
+benchmarks y [J4](../docs/contrato_salidas_spark.md), la exportación para Fabio.
+S04/S06 añaden
 correlación y tendencias; S07/S09, anomalías y comparación anual con cobertura.
 
 ## Base y alcance documental
@@ -143,8 +145,9 @@ perezoso después de la validación. No inicia sesiones ni lee archivos.
 La CLI muestra un número acotado de resultados; `--limite` no reduce la entrada.
 La salida mínima no añade columnas ambiguas de unidad o fuente cuando el
 conteo combina varias: Fabio debe conservar los filtros y el snapshot junto
-con el resultado. Persistencia, `run_id` y metadatos comunes se coordinarán
-antes de la integración de publicación, sin implementar ahora ese bloque.
+con el resultado. La publicación J4 conserva esos metadatos y `run_id` según
+la propuesta de [contrato de salida](../docs/contrato_salidas_spark.md), aún
+pendiente de aprobación del equipo; no añade dimensiones ficticias a S01.
 
 ## Función y salida S03
 
@@ -311,5 +314,21 @@ La CLI conserva S01 predeterminada y rechaza parámetros no aplicables en las se
   permisos y particiones HDFS, configuración cliente, catálogos y snapshot.
   La ejecución local no valida HDFS ni compatibilidad con su despliegue.
 - La muestra no cambia las responsabilidades de ingestión o almacenamiento.
-  El millón de registros, benchmark comparable y publicación para Fabio
-  requieren una fase posterior con los datos y servicios del equipo.
+  J3 procesó 1.000.008 filas existentes y contrastó Spark/MongoDB; J4 entrega
+  publicaciones interoperables. Quedan curated aprobado, segunda fuente,
+  mediciones PostgreSQL/Hive y consumo real del dashboard.
+
+## J3 y J4
+
+- [Benchmark, protocolo y reproducción Ubuntu](../benchmarks/README.md).
+- [Resultados medidos sobre 1.000.008 filas](../benchmarks/RESULTADOS_J3.md).
+- [Contrato Parquet/JSONL y manifiesto](../docs/contrato_salidas_spark.md).
+- [Comandos de las seis exportaciones y consumo por Fabio](../docs/integracion_fabio_spark.md).
+- [Pruebas de publicación](pruebas/RESULTADOS_J4.md).
+
+`python -m spark.exportar --help` comparte parámetros y despacho con la CLI
+analítica. Requiere salida local, run_id nuevo y snapshot_id; exporta TODOS
+los resultados sin limite y no escribe en bases de datos. Parquet conserva
+tipos y JSONL usa textos decimales exactos, timestamps UTC y null explícito.
+La comparación de variantes J3 no encontró mejora de mediana total al reducir
+shuffle de 8 a 2; no se cambian por ello los algoritmos de las seis consultas.
