@@ -11,12 +11,13 @@ from pyspark.sql import DataFrame, functions as F, types as T
 from spark.contrato import exigir_utc
 
 VERSION = "smartcity.spark.salidas.v1"
-CONSULTAS = ("S01", "S03", "S04", "S06", "S07", "S09")
+CONSULTAS = ("S01", "S03", "S04", "S05", "S06", "S07", "S09", "S10")
 FILTROS = {"desde", "hasta", "zona_id", "sintetico", "variable", "tipo_sensor"}
 PARAMETROS_CONSULTA = {"S01": set(), "S03": {"granularidad"},
     "S04": {"granularidad", "variable_x", "variable_y", "unidad_x", "unidad_y", "tipo_sensor_x", "tipo_sensor_y", "min_pares"},
+    "S05": {"perfil_movilidad"},
     "S06": {"granularidad", "ventana_periodos"}, "S07": {"umbral_z", "min_observaciones"},
-    "S09": {"anio_base", "anio_comparacion", "perfil", "min_celdas"}}
+    "S09": {"anio_base", "anio_comparacion", "perfil", "min_celdas"}, "S10": set()}
 
 
 def validar_run_id(run_id):
@@ -73,6 +74,10 @@ def _metadatos_seguros(consulta, parametros, filtros):
     permitidos = FILTROS - ({"desde", "hasta"} if consulta == "S09" else set())
     if consulta in ("S01", "S04"):
         permitidos -= {"variable", "tipo_sensor"}
+    elif consulta == "S05":
+        permitidos.add("fuente")
+    elif consulta == "S10":
+        permitidos = set()
     if not isinstance(filtros, dict) or set(filtros) - permitidos:
         raise ValueError("Filtros de publicación desconocidos")
     # Solo valores escalares analíticos; nunca configuración de conexión/entorno.
@@ -113,11 +118,15 @@ def publicar(resultado: DataFrame, *, consulta, salida, run_id, snapshot_id,
         "ruta_resultados": {"parquet": "parquet", "jsonl": "jsonl"},
         "formato": ["parquet", "jsonl"], "estado": "EN_PROCESO",
         "metodo_analitico": {"S01": "conteo de filas por sensor", "S03": "agregación temporal UTC",
-            "S04": "Pearson de medias emparejadas", "S06": "variación y media móvil de períodos consecutivos",
-            "S07": "Z-score interno con desviación muestral", "S09": "medias de celdas horarias homólogas"}[consulta],
+            "S04": "Pearson de medias emparejadas", "S05": "conteo de lecturas por zona",
+            "S06": "variación y media móvil de períodos consecutivos",
+            "S07": "Z-score interno con desviación muestral", "S09": "medias de celdas horarias homólogas",
+            "S10": "consolidación de resultados y cobertura de ejecuciones Spark"}[consulta],
         "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
         "representacion_jsonl": {"decimal": "texto exacto con escala del esquema",
             "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ", "null": "null explícito"}}
+    if consulta == "S05" and parametros.get("perfil_movilidad"):
+        m["metodo_analitico"] = "conteo horario UTC de lecturas de una variable de movilidad"
     _guardar_manifiesto(raiz, m)
     try:
         resultado.write.mode("errorifexists").parquet(str(raiz / "parquet"))
@@ -166,17 +175,21 @@ def leer_publicacion(sesion, ruta_run, formato="parquet"):
         raise ValueError("Formato permitido: parquet o jsonl")
     if sesion.conf.get("spark.sql.session.timeZone") != "UTC":
         raise ValueError("Se requiere spark.sql.session.timeZone=UTC")
-    ruta = Path(ruta_run)
-    m = validar_manifiesto(json.loads((ruta / "manifiesto.json").read_text(encoding="utf-8")))
+    ruta = _ruta_salida(ruta_run)
+    manifiesto = ruta / "manifiesto.json"
+    datos = ruta / formato
+    if manifiesto.is_symlink() or datos.is_symlink() or any(p.is_symlink() for p in datos.iterdir()):
+        raise ValueError("La publicación no admite enlaces simbólicos")
+    m = validar_manifiesto(json.loads(manifiesto.read_text(encoding="utf-8")))
     if ruta.name != m["run_id"]:
         raise ValueError("El directorio no coincide con run_id")
     esquema = T.StructType.fromJson(m["esquema_salida"])
     if formato == "parquet":
-        df = sesion.read.parquet(str(ruta / "parquet"))
+        df = sesion.read.parquet(str(datos))
         if [(c.name, c.dataType) for c in df.schema] != [(c.name, c.dataType) for c in esquema]:
             raise ValueError("Esquema Parquet distinto del manifiesto")
     else:
-        df = sesion.read.schema(_esquema_json(esquema)).option("mode", "FAILFAST").json(str(ruta / "jsonl"))
+        df = sesion.read.schema(_esquema_json(esquema)).option("mode", "FAILFAST").json(str(datos))
         invalidos, columnas = [], []
         for c in esquema:
             col = F.col(c.name)
