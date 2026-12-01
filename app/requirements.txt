@@ -1,0 +1,7 @@
+streamlit==1.67.0
+plotly==6.5.2
+pydeck==0.9.1
+pandas==2.3.3
+pyarrow==22.0.0
+psycopg2-binary==2.9.11
+pymongo==4.15.5
