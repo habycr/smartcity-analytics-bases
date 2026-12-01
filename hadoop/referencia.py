@@ -21,6 +21,8 @@ def referencia(raiz,consulta,params):
             if (d and f<d) or (h and f>=h):continue
             if params.get('zona_id') and r['zona_id']!=params['zona_id']:continue
             if params.get('sintetico') and str(r['sintetico']).lower()!=params['sintetico']:continue
+            if any(params.get(k) is not None and r.get(k)!=params[k]
+                   for k in ('variable','tipo_sensor','fuente')):continue
             if consulta=='H01':clave=(r['sensor_id'],r['fuente'],r['sintetico'])
             elif consulta=='H02':
                 clave=r['sensor_id'];fuentes[clave].add(r['fuente']);naturaleza[clave][r['sintetico']]+=1
