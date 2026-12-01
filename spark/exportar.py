@@ -1,10 +1,9 @@
-"""CLI de publicación; reutiliza el parser y despacho de las seis consultas."""
+"""CLI de publicación; reutiliza el parser y despacho de las consultas."""
 import json
 
 from pyspark.sql import SparkSession
 
-from spark.cli import crear_parser, ejecutar_consulta, validar_argumentos
-from spark.entrada import leer_lecturas
+from spark.cli import crear_parser, ejecutar_fuente, validar_argumentos
 from spark.publicacion import publicar, validar_run_id
 
 
@@ -18,18 +17,23 @@ def crear_parser_exportacion():
 
 
 def metadatos(args):
+    if args.consulta == "S10":
+        return {}, {}
     filtros = {"zona_id": args.zona_id,
         "sintetico": {"todos": None, "reales": False, "sinteticos": True}[args.datos]}
     if args.consulta != "S09":
         filtros.update(desde=args.desde, hasta=args.hasta)
-    if args.consulta in ("S03", "S06", "S07", "S09"):
+    if args.consulta in ("S03", "S05", "S06", "S07", "S09"):
         filtros.update(variable=args.variable, tipo_sensor=args.tipo_sensor)
+    if args.consulta == "S05":
+        filtros["fuente"] = args.fuente
     parametros = {}
     nombres = {"S01": (), "S03": ("granularidad",),
         "S04": ("variable_x", "variable_y", "unidad_x", "unidad_y", "tipo_sensor_x", "tipo_sensor_y", "granularidad", "min_pares"),
+        "S05": ("perfil_movilidad",),
         "S06": ("granularidad", "ventana_periodos"), "S07": ("umbral_z", "min_observaciones"),
         "S09": ("anio_base", "anio_comparacion", "perfil_anual", "min_celdas")}
-    defaults = {"granularidad": "dia", "min_pares": 3, "ventana_periodos": 3,
+    defaults = {"granularidad": "dia", "min_pares": 3, "ventana_periodos": 3, "perfil_movilidad": False,
                 "umbral_z": 3, "min_observaciones": 3, "perfil_anual": "mes", "min_celdas": 1}
     for nombre in nombres[args.consulta]:
         valor = getattr(args, nombre)
@@ -39,8 +43,7 @@ def metadatos(args):
 
 def exportar_argumentos(sesion, args):
     """Tramo completo reutilizable por pruebas, sin crear una segunda sesión."""
-    lecturas = leer_lecturas(sesion, args.entrada, args.formato)
-    resultado = ejecutar_consulta(lecturas, args)
+    resultado = ejecutar_fuente(sesion, args)
     parametros, filtros = metadatos(args)
     return publicar(resultado, consulta=args.consulta, salida=args.salida,
         run_id=args.run_id, snapshot_id=args.snapshot_id, parametros=parametros, filtros=filtros)
