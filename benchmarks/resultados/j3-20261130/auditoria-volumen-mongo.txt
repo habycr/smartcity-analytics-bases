@@ -1,0 +1,36 @@
+{
+  base: 'smartcity_integracion',
+  conteo: 500000,
+  tamano: 192946993,
+  almacenamiento: 40701952,
+  procedencias: [
+    {
+      _id: {
+        tipo: 'object'
+      },
+      n: 500000
+    }
+  ],
+  observaciones_repetidas: []
+}
+{
+  base: 'smartcity_demo_1M',
+  conteo: 1000008,
+  tamano: 384821708,
+  almacenamiento: 81899520,
+  procedencias: [
+    {
+      _id: {
+        tipo: 'object'
+      },
+      n: 1000000
+    },
+    {
+      _id: {
+        tipo: 'missing'
+      },
+      n: 8
+    }
+  ],
+  observaciones_repetidas: []
+}

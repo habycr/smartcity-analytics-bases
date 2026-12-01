@@ -1,0 +1,260 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "cli-S09",
+  "consulta": "S09",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:11:28.590210Z",
+  "snapshot_id": "fixture-23-sinteticas",
+  "parametros": {
+    "anio_base": 2025,
+    "anio_comparacion": 2026,
+    "perfil": "mes",
+    "min_celdas": 1
+  },
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "variable": null,
+    "tipo_sensor": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "zona_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variable",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fuente",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sintetico",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "mes",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "hora",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "celdas_base",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "dias_base",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "lecturas_totales_base",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "primer_instante_base",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ultimo_instante_base",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "celdas_comparacion",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "dias_comparacion",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "lecturas_totales_comparacion",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "primer_instante_comparacion",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ultimo_instante_comparacion",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_celdas_comunes",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "dias_comunes",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas_base",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas_comparacion",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "celdas_esperadas_base",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cobertura_coincidente_base",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "celdas_esperadas_comparacion",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cobertura_coincidente_comparacion",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "comparable",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "promedio_base",
+        "type": "decimal(26,14)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "promedio_comparacion",
+        "type": "decimal(26,14)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variacion_absoluta",
+        "type": "decimal(27,14)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variacion_porcentual",
+        "type": "decimal(38,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "estado",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "anio_base",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "anio_comparacion",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "perfil",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "min_celdas",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 3,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "medias de celdas horarias homólogas",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

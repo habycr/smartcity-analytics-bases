@@ -1,0 +1,200 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "cli-S06",
+  "consulta": "S06",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:10:53.470549Z",
+  "snapshot_id": "fixture-23-sinteticas",
+  "parametros": {
+    "granularidad": "dia",
+    "ventana_periodos": 3
+  },
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "desde": null,
+    "hasta": null,
+    "variable": null,
+    "tipo_sensor": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "periodo_inicio",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "zona_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variable",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fuente",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sintetico",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "valor_promedio",
+        "type": "decimal(22,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor_minimo",
+        "type": "decimal(18,6)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor_maximo",
+        "type": "decimal(18,6)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodo_anterior",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor_anterior",
+        "type": "decimal(22,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodos_consecutivos",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variacion_absoluta",
+        "type": "decimal(23,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variacion_porcentual",
+        "type": "decimal(38,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodos_ventana",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "inicio_ventana",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas_ventana",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ventana_completa",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "promedio_movil",
+        "type": "decimal(26,14)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cobertura_inicio",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cobertura_fin",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodos_observados",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "granularidad",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "ventana_periodos",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 13,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "variación y media móvil de períodos consecutivos",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

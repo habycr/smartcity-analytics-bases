@@ -1,0 +1,47 @@
+{
+  version: '8.0.34',
+  bases: {
+    databases: [
+      {
+        name: 'admin'
+      },
+      {
+        name: 'config'
+      },
+      {
+        name: 'local'
+      },
+      {
+        name: 'smartcity'
+      },
+      {
+        name: 'smartcity_demo'
+      },
+      {
+        name: 'smartcity_demo_1M'
+      },
+      {
+        name: 'smartcity_integracion'
+      },
+      {
+        name: 'smartcity_prueba_100_ubuntu'
+      },
+      {
+        name: 'smartcity_prueba_500k_ubuntu'
+      },
+      {
+        name: 'smartcity_prueba_carga'
+      },
+      {
+        name: 'smartcity_prueba_muestra_ubuntu'
+      },
+      {
+        name: 'smartcity_prueba_rechazo_ubuntu'
+      },
+      {
+        name: 'smartcity_rendimiento'
+      }
+    ],
+    ok: 1
+  }
+}

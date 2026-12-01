@@ -1,0 +1,190 @@
+test_ausencia_configuracion_y_conexion_fallida_sin_secretos (test_benchmarks.ContratoBenchmarkTest.test_ausencia_configuracion_y_conexion_fallida_sin_secretos) ... ok
+test_bson_limites_submilisegundo_y_collation (test_benchmarks.ContratoBenchmarkTest.test_bson_limites_submilisegundo_y_collation) ... ok
+test_contrato_rechaza_faltantes_y_metricas_invalidas (test_benchmarks.ContratoBenchmarkTest.test_contrato_rechaza_faltantes_y_metricas_invalidas) ... ok
+test_contrato_valido_y_recursos (test_benchmarks.ContratoBenchmarkTest.test_contrato_valido_y_recursos) ... ok
+test_duraciones_nan_inf_booleanos (test_benchmarks.ContratoBenchmarkTest.test_duraciones_nan_inf_booleanos) ... ok
+test_estadisticas_reales_del_vector (test_benchmarks.ContratoBenchmarkTest.test_estadisticas_reales_del_vector) ... ok
+test_filtros_utc_y_configuracion_invalida (test_benchmarks.ContratoBenchmarkTest.test_filtros_utc_y_configuracion_invalida) ... ok
+test_mismo_nombre_distinta_poblacion_no_comparable (test_benchmarks.ContratoBenchmarkTest.test_mismo_nombre_distinta_poblacion_no_comparable) ... ok
+test_normalizacion_rechaza_double_nulos_exceso_precision (test_benchmarks.ContratoBenchmarkTest.test_normalizacion_rechaza_double_nulos_exceso_precision) ... ok
+test_promedio_half_up_no_half_even (test_benchmarks.ContratoBenchmarkTest.test_promedio_half_up_no_half_even) ... ok
+test_repeticiones_duplicadas_rechazadas (test_benchmarks.ContratoBenchmarkTest.test_repeticiones_duplicadas_rechazadas) ... ok
+test_resultados_distintos_y_equivalentes (test_benchmarks.ContratoBenchmarkTest.test_resultados_distintos_y_equivalentes) ... ok
+test_snapshots_diferentes_no_comparables (test_benchmarks.ContratoBenchmarkTest.test_snapshots_diferentes_no_comparables) ... ok
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 02:55:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                test_mongo_equivalencia_filtros_y_vacios (test_benchmarks.MongoRealBenchmarkTest.test_mongo_equivalencia_filtros_y_vacios) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 53804), raddr=('127.0.0.1', 40425)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 56256), raddr=('127.0.0.1', 45085)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 40772), raddr=('127.0.0.1', 34859)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 35492), raddr=('127.0.0.1', 34707)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 41112), raddr=('127.0.0.1', 45483)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 58192), raddr=('127.0.0.1', 32943)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 50746), raddr=('127.0.0.1', 32801)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 34080), raddr=('127.0.0.1', 39563)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_mongo_orden_con_empates (test_benchmarks.MongoRealBenchmarkTest.test_mongo_orden_con_empates) ... ok
+test_runners_metricas_tres_repeticiones_y_comparador (test_benchmarks.MongoRealBenchmarkTest.test_runners_metricas_tres_repeticiones_y_comparador) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 53512), raddr=('127.0.0.1', 38177)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 34912), raddr=('127.0.0.1', 42277)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 56318), raddr=('127.0.0.1', 43633)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 36272), raddr=('127.0.0.1', 43805)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 59894), raddr=('127.0.0.1', 42665)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 49438), raddr=('127.0.0.1', 36283)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 57032), raddr=('127.0.0.1', 45801)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 47658), raddr=('127.0.0.1', 45613)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 52760), raddr=('127.0.0.1', 39301)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 53802), raddr=('127.0.0.1', 33341)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 44750), raddr=('127.0.0.1', 40589)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 46320), raddr=('127.0.0.1', 45147)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 34566), raddr=('127.0.0.1', 35701)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 44480), raddr=('127.0.0.1', 45963)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 45158), raddr=('127.0.0.1', 36417)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 40980), raddr=('127.0.0.1', 44427)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 36406), raddr=('127.0.0.1', 39659)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 52186), raddr=('127.0.0.1', 43159)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 35718), raddr=('127.0.0.1', 32813)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 54926), raddr=('127.0.0.1', 37965)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 49128), raddr=('127.0.0.1', 39637)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 38904), raddr=('127.0.0.1', 33985)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 36340), raddr=('127.0.0.1', 43441)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 44668), raddr=('127.0.0.1', 35655)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 35978), raddr=('127.0.0.1', 39527)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 41120), raddr=('127.0.0.1', 35857)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 34084), raddr=('127.0.0.1', 45683)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 47328), raddr=('127.0.0.1', 43367)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 44184), raddr=('127.0.0.1', 33037)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 54582), raddr=('127.0.0.1', 33683)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_snapshot_deteccion_alteracion (test_benchmarks.MongoRealBenchmarkTest.test_snapshot_deteccion_alteracion) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=6, laddr=('127.0.0.1', 41366), raddr=('127.0.0.1', 35489)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_conteos_empates_y_duplicados (test_benchmarks.SparkBenchmarkTest.test_conteos_empates_y_duplicados) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 33368), raddr=('127.0.0.1', 45375)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_contrato_completo_antes_de_filtrar (test_benchmarks.SparkBenchmarkTest.test_contrato_completo_antes_de_filtrar) ... ok
+test_diaria_sql_dataframe_y_precision (test_benchmarks.SparkBenchmarkTest.test_diaria_sql_dataframe_y_precision) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 51006), raddr=('127.0.0.1', 33733)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_filtros_limites_utc (test_benchmarks.SparkBenchmarkTest.test_filtros_limites_utc) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 54730), raddr=('127.0.0.1', 44795)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_huella_python_spark_orden_particiones_duplicados (test_benchmarks.SparkBenchmarkTest.test_huella_python_spark_orden_particiones_duplicados) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 37264), raddr=('127.0.0.1', 45781)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 46966), raddr=('127.0.0.1', 43621)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 54488), raddr=('127.0.0.1', 43773)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 51710), raddr=('127.0.0.1', 33963)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_resultado_vacio_tipado (test_benchmarks.SparkBenchmarkTest.test_resultado_vacio_tipado) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 46350), raddr=('127.0.0.1', 33475)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47802), raddr=('127.0.0.1', 35183)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_variantes_y_plan_fisico (test_benchmarks.SparkBenchmarkTest.test_variantes_y_plan_fisico) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47472), raddr=('127.0.0.1', 36857)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 51496), raddr=('127.0.0.1', 40579)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 43242), raddr=('127.0.0.1', 42999)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 49194), raddr=('127.0.0.1', 36371)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 37.987s
+
+OK

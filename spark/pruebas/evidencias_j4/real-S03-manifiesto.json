@@ -1,0 +1,109 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "real-S03",
+  "consulta": "S03",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:11:49.463193Z",
+  "snapshot_id": "mongo-demo1m-20261130",
+  "parametros": {
+    "granularidad": "dia"
+  },
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "desde": null,
+    "hasta": null,
+    "variable": null,
+    "tipo_sensor": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "periodo_inicio",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "zona_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variable",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fuente",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sintetico",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "valor_promedio",
+        "type": "decimal(22,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor_minimo",
+        "type": "decimal(18,6)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor_maximo",
+        "type": "decimal(18,6)",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 39644,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "agregación temporal UTC",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

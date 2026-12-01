@@ -1,0 +1,51 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "cli-S01",
+  "consulta": "S01",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:09:55.062918Z",
+  "snapshot_id": "fixture-23-sinteticas",
+  "parametros": {},
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "desde": null,
+    "hasta": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "sensor_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 3,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "conteo de filas por sensor",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

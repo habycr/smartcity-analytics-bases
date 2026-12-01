@@ -1,0 +1,351 @@
+{
+  base: 'smartcity_integracion',
+  coleccion: 'lecturas',
+  estimados: 500000,
+  campos: [
+    '_id',
+    'fecha_utc',
+    'fuente',
+    'procedencia',
+    'sensor_id',
+    'sintetico',
+    'tipo_sensor',
+    'unidad',
+    'valor',
+    'variable',
+    'zona_id'
+  ]
+}
+{
+  indices: [
+    {
+      v: 2,
+      key: {
+        _id: 1
+      },
+      name: '_id_'
+    },
+    {
+      v: 2,
+      key: {
+        sensor_id: 1,
+        fecha_utc: 1,
+        _id: 1
+      },
+      name: 'idx_lecturas_sensor_fecha'
+    },
+    {
+      v: 2,
+      key: {
+        fecha_utc: 1
+      },
+      name: 'idx_lecturas_fecha'
+    },
+    {
+      v: 2,
+      key: {
+        variable: 1,
+        unidad: 1,
+        fecha_utc: 1
+      },
+      name: 'idx_lecturas_variable_unidad_fecha'
+    },
+    {
+      v: 2,
+      key: {
+        zona_id: 1,
+        tipo_sensor: 1,
+        variable: 1,
+        unidad: 1,
+        fecha_utc: 1
+      },
+      name: 'idx_lecturas_filtros_fecha'
+    }
+  ],
+  tipos: [
+    {
+      _id: {
+        valor: 'decimal',
+        fecha: 'date',
+        fuente: 'EPA AQS hourly 2025',
+        sintetico: false,
+        variable: 'pm25'
+      },
+      n: 250000,
+      desde: ISODate('2025-01-01T06:00:00.000Z'),
+      hasta: ISODate('2026-01-01T08:00:00.000Z')
+    },
+    {
+      _id: {
+        valor: 'decimal',
+        fecha: 'date',
+        fuente: 'EPA AQS hourly 2025',
+        sintetico: false,
+        variable: 'pm10'
+      },
+      n: 250000,
+      desde: ISODate('2025-01-01T06:00:00.000Z'),
+      hasta: ISODate('2026-01-01T08:00:00.000Z')
+    }
+  ]
+}
+{
+  base: 'smartcity_integracion',
+  coleccion: 'incidentes',
+  estimados: 3,
+  campos: [
+    '_id',
+    'zona_id',
+    'sensor_id',
+    'categoria',
+    'descripcion',
+    'fecha_utc',
+    'fuente',
+    'sintetico',
+    'detalle'
+  ]
+}
+{
+  base: 'smartcity_integracion',
+  coleccion: 'eventos',
+  estimados: 10,
+  campos: [
+    '_id',
+    'sensor_id',
+    'zona_id',
+    'lectura_id',
+    'categoria',
+    'severidad',
+    'fecha_utc',
+    'fuente',
+    'sintetico',
+    'descripcion',
+    'detalle'
+  ]
+}
+{
+  base: 'smartcity_integracion',
+  coleccion: 'alertas',
+  estimados: 10,
+  campos: [
+    '_id',
+    'evento_id',
+    'sensor_id',
+    'zona_id',
+    'variable',
+    'valor',
+    'umbral',
+    'unidad',
+    'estado',
+    'fecha_utc',
+    'fuente',
+    'sintetico',
+    'detalle'
+  ]
+}
+{
+  base: 'smartcity_demo_1M',
+  coleccion: 'incidentes',
+  estimados: 3,
+  campos: [
+    '_id',
+    'zona_id',
+    'categoria',
+    'descripcion',
+    'fecha_utc',
+    'fuente',
+    'sintetico'
+  ]
+}
+{
+  base: 'smartcity_demo_1M',
+  coleccion: 'alertas',
+  estimados: 2,
+  campos: [
+    '_id',
+    'evento_id',
+    'sensor_id',
+    'zona_id',
+    'variable',
+    'valor',
+    'umbral',
+    'unidad',
+    'estado',
+    'fecha_utc',
+    'fuente',
+    'sintetico'
+  ]
+}
+{
+  base: 'smartcity_demo_1M',
+  coleccion: 'eventos',
+  estimados: 3,
+  campos: [
+    '_id',
+    'sensor_id',
+    'zona_id',
+    'lectura_id',
+    'categoria',
+    'severidad',
+    'fecha_utc',
+    'fuente',
+    'sintetico'
+  ]
+}
+{
+  base: 'smartcity_demo_1M',
+  coleccion: 'lecturas',
+  estimados: 1000008,
+  campos: [
+    '_id',
+    'fecha_utc',
+    'fuente',
+    'procedencia',
+    'sensor_id',
+    'sintetico',
+    'tipo_sensor',
+    'unidad',
+    'valor',
+    'variable',
+    'zona_id'
+  ]
+}
+{
+  indices: [
+    {
+      v: 2,
+      key: {
+        _id: 1
+      },
+      name: '_id_'
+    }
+  ],
+  tipos: [
+    {
+      _id: {
+        valor: 'int',
+        fecha: 'date',
+        fuente: 'DEMO sintético',
+        sintetico: true,
+        variable: 'pm25'
+      },
+      n: 4,
+      desde: ISODate('2025-01-01T12:00:00.000Z'),
+      hasta: ISODate('2025-01-02T12:00:00.000Z')
+    },
+    {
+      _id: {
+        valor: 'int',
+        fecha: 'date',
+        fuente: 'DEMO sintético',
+        sintetico: true,
+        variable: 'pm10'
+      },
+      n: 4,
+      desde: ISODate('2025-01-01T12:00:00.000Z'),
+      hasta: ISODate('2025-01-02T12:00:00.000Z')
+    },
+    {
+      _id: {
+        valor: 'decimal',
+        fecha: 'date',
+        fuente: 'EPA AQS hourly 2025',
+        sintetico: false,
+        variable: 'pm25'
+      },
+      n: 1000000,
+      desde: ISODate('2025-01-01T06:00:00.000Z'),
+      hasta: ISODate('2026-01-01T08:00:00.000Z')
+    }
+  ]
+}
+{
+  base: 'smartcity_prueba_500k_ubuntu',
+  coleccion: 'alertas',
+  estimados: 0,
+  campos: []
+}
+{
+  base: 'smartcity_prueba_500k_ubuntu',
+  coleccion: 'lecturas',
+  estimados: 500000,
+  campos: [
+    '_id',
+    'fecha_utc',
+    'fuente',
+    'procedencia',
+    'sensor_id',
+    'sintetico',
+    'tipo_sensor',
+    'unidad',
+    'valor',
+    'variable',
+    'zona_id'
+  ]
+}
+{
+  indices: [
+    {
+      v: 2,
+      key: {
+        _id: 1
+      },
+      name: '_id_'
+    }
+  ],
+  tipos: [
+    {
+      _id: {
+        valor: 'decimal',
+        fecha: 'date',
+        fuente: 'EPA AQS hourly 2025',
+        sintetico: false,
+        variable: 'pm25'
+      },
+      n: 250000,
+      desde: ISODate('2025-01-01T06:00:00.000Z'),
+      hasta: ISODate('2026-01-01T08:00:00.000Z')
+    },
+    {
+      _id: {
+        valor: 'decimal',
+        fecha: 'date',
+        fuente: 'EPA AQS hourly 2025',
+        sintetico: false,
+        variable: 'pm10'
+      },
+      n: 250000,
+      desde: ISODate('2025-01-01T06:00:00.000Z'),
+      hasta: ISODate('2026-01-01T08:00:00.000Z')
+    }
+  ]
+}
+{
+  base: 'smartcity_prueba_500k_ubuntu',
+  coleccion: 'eventos',
+  estimados: 0,
+  campos: []
+}
+{
+  base: 'smartcity_prueba_500k_ubuntu',
+  coleccion: 'incidentes',
+  estimados: 0,
+  campos: []
+}
+{
+  base: 'smartcity_rendimiento',
+  coleccion: 'lecturas_benchmark_v1',
+  estimados: 500000,
+  campos: [
+    '_id',
+    'sensor_id',
+    'zona_id',
+    'tipo_sensor',
+    'variable',
+    'unidad',
+    'valor',
+    'fecha',
+    'fuente',
+    'sintetico'
+  ]
+}

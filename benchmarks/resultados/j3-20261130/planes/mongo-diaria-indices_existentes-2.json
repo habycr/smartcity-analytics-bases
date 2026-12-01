@@ -1,0 +1,227 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "smartcity_demo_1M.lecturas",
+          "parsedQuery": {},
+          "indexFilterSet": false,
+          "queryHash": "658C774A",
+          "planCacheShapeHash": "658C774A",
+          "planCacheKey": "5F689E22",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "fecha_utc": 1,
+              "fuente": 1,
+              "sintetico": 1,
+              "tipo_sensor": 1,
+              "unidad": 1,
+              "valor": 1,
+              "variable": 1,
+              "zona_id": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        }
+      }
+    },
+    {
+      "$group": {
+        "_id": {
+          "zona_id": "$zona_id",
+          "tipo_sensor": "$tipo_sensor",
+          "variable": "$variable",
+          "unidad": "$unidad",
+          "fuente": "$fuente",
+          "sintetico": "$sintetico",
+          "periodo_inicio": {
+            "$dateTrunc": {
+              "date": "$fecha_utc",
+              "unit": {
+                "$const": "day"
+              },
+              "timezone": {
+                "$const": "UTC"
+              }
+            }
+          }
+        },
+        "cantidad_lecturas": {
+          "$sum": {
+            "$const": 1
+          }
+        },
+        "valor_promedio": {
+          "$avg": {
+            "$convert": {
+              "input": "$valor",
+              "to": {
+                "$const": "decimal"
+              }
+            }
+          }
+        },
+        "valor_minimo": {
+          "$min": {
+            "$convert": {
+              "input": "$valor",
+              "to": {
+                "$const": "decimal"
+              }
+            }
+          }
+        },
+        "valor_maximo": {
+          "$max": {
+            "$convert": {
+              "input": "$valor",
+              "to": {
+                "$const": "decimal"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "cantidad_lecturas": true,
+        "valor_promedio": true,
+        "valor_minimo": true,
+        "valor_maximo": true,
+        "zona_id": "$_id.zona_id",
+        "tipo_sensor": "$_id.tipo_sensor",
+        "variable": "$_id.variable",
+        "unidad": "$_id.unidad",
+        "fuente": "$_id.fuente",
+        "sintetico": "$_id.sintetico",
+        "periodo_inicio": "$_id.periodo_inicio",
+        "_id": false
+      }
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "periodo_inicio": 1,
+          "zona_id": 1,
+          "tipo_sensor": 1,
+          "variable": 1,
+          "unidad": 1,
+          "fuente": 1,
+          "sintetico": 1
+        }
+      }
+    }
+  ],
+  "queryShapeHash": "C75876C45B40BBD1FDB3C621130D41DFC5E54B01A712A770BD5C5FE7E49D4B00",
+  "serverInfo": {
+    "host": "javier-HP-Laptop-15-dy2xxx",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "lecturas",
+    "pipeline": [
+      {
+        "$match": {}
+      },
+      {
+        "$group": {
+          "_id": {
+            "zona_id": "$zona_id",
+            "tipo_sensor": "$tipo_sensor",
+            "variable": "$variable",
+            "unidad": "$unidad",
+            "fuente": "$fuente",
+            "sintetico": "$sintetico",
+            "periodo_inicio": {
+              "$dateTrunc": {
+                "date": "$fecha_utc",
+                "unit": "day",
+                "timezone": "UTC"
+              }
+            }
+          },
+          "cantidad_lecturas": {
+            "$sum": 1
+          },
+          "valor_promedio": {
+            "$avg": {
+              "$toDecimal": "$valor"
+            }
+          },
+          "valor_minimo": {
+            "$min": {
+              "$toDecimal": "$valor"
+            }
+          },
+          "valor_maximo": {
+            "$max": {
+              "$toDecimal": "$valor"
+            }
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "zona_id": "$_id.zona_id",
+          "tipo_sensor": "$_id.tipo_sensor",
+          "variable": "$_id.variable",
+          "unidad": "$_id.unidad",
+          "fuente": "$_id.fuente",
+          "sintetico": "$_id.sintetico",
+          "periodo_inicio": "$_id.periodo_inicio",
+          "cantidad_lecturas": 1,
+          "valor_promedio": 1,
+          "valor_minimo": 1,
+          "valor_maximo": 1
+        }
+      },
+      {
+        "$sort": {
+          "periodo_inicio": 1,
+          "zona_id": 1,
+          "tipo_sensor": 1,
+          "variable": 1,
+          "unidad": 1,
+          "fuente": 1,
+          "sintetico": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "collation": {
+      "locale": "simple"
+    },
+    "$db": "smartcity_demo_1M"
+  },
+  "ok": 1.0
+}

@@ -1,0 +1,26 @@
+{
+  "spark": {
+    "log_completo_local": "/tmp/smartcity-j4-regresion-final.log",
+    "sha256": "9764d210c59f6b25c2eeb5d18a79404d839a0adfa77bdef618f4b65ef2e9be6a",
+    "resumen": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 138 tests in 211.617s",
+      "",
+      "OK"
+    ],
+    "exitcode": 0
+  },
+  "benchmarks": {
+    "log_completo_local": "/tmp/smartcity-j3-regresion-final.log",
+    "sha256": "8e62336a4add94f2c2f454109f7b7f3bc6c48e166dca783c8ededfe80a16e2c1",
+    "resumen": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 24 tests in 68.209s",
+      "",
+      "OK"
+    ],
+    "exitcode": 0
+  }
+}

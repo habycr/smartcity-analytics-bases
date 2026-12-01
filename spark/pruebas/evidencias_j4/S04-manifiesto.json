@@ -1,0 +1,192 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "cli-S04",
+  "consulta": "S04",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:10:31.219956Z",
+  "snapshot_id": "fixture-23-sinteticas",
+  "parametros": {
+    "variable_x": "pm25",
+    "variable_y": "pm10",
+    "unidad_x": null,
+    "unidad_y": null,
+    "tipo_sensor_x": null,
+    "tipo_sensor_y": null,
+    "granularidad": "dia",
+    "min_pares": 3
+  },
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "desde": null,
+    "hasta": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "zona_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fuente",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sintetico",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad_x",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor_x",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodos_x",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas_x",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "primer_periodo_x",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ultimo_periodo_x",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad_y",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor_y",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "periodos_y",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_lecturas_y",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "primer_periodo_y",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ultimo_periodo_y",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_pares",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "primer_periodo_comun",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "ultimo_periodo_comun",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "estado",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "correlacion_pearson",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variable_x",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "variable_y",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "granularidad",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "min_pares",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 2,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "Pearson de medias emparejadas",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

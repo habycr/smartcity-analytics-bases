@@ -1,0 +1,353 @@
+{
+  "version": "smartcity.comparacion.v1",
+  "resumenes": [
+    {
+      "tecnologia": "Spark",
+      "consulta": "sensores",
+      "variante": "base",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 129,
+      "fases_segundos": {
+        "lectura_validacion": {
+          "n": 3,
+          "minimo": 7.741361040000356,
+          "mediana": 7.830135993000113,
+          "maximo": 8.898404403999848,
+          "media": 8.156633812333439,
+          "desviacion_poblacional": 0.5257616418529586
+        },
+        "procesamiento": {
+          "n": 3,
+          "minimo": 1.2136559839996153,
+          "mediana": 1.275556936999692,
+          "maximo": 1.6500951620000706,
+          "media": 1.3797693609997925,
+          "desviacion_poblacional": 0.19281244947774306
+        },
+        "escritura": {
+          "n": 3,
+          "minimo": 0.20225034200029768,
+          "mediana": 0.22493981800016627,
+          "maximo": 0.600455921000048,
+          "media": 0.3425486936668373,
+          "desviacion_poblacional": 0.18260304216764017
+        },
+        "total": {
+          "n": 3,
+          "minimo": 9.15726736600027,
+          "mediana": 9.330632747999971,
+          "maximo": 11.148955486999967,
+          "media": 9.878951867000069,
+          "desviacion_poblacional": 0.9008128866117199
+        }
+      },
+      "repeticiones_suficientes": true
+    },
+    {
+      "tecnologia": "Spark",
+      "consulta": "sensores",
+      "variante": "shuffle2",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 129,
+      "fases_segundos": {
+        "lectura_validacion": {
+          "n": 3,
+          "minimo": 7.7280658380000204,
+          "mediana": 8.326853868999933,
+          "maximo": 8.36300211300022,
+          "media": 8.139307273333392,
+          "desviacion_poblacional": 0.2911658318866466
+        },
+        "procesamiento": {
+          "n": 3,
+          "minimo": 1.1439808019999873,
+          "mediana": 1.2169490629999018,
+          "maximo": 1.2528188470000714,
+          "media": 1.204582903999987,
+          "desviacion_poblacional": 0.04528518099164056
+        },
+        "escritura": {
+          "n": 3,
+          "minimo": 0.09271088700006658,
+          "mediana": 0.1103946969997196,
+          "maximo": 0.11902507900003911,
+          "media": 0.10737688766660843,
+          "desviacion_poblacional": 0.010952611713836852
+        },
+        "total": {
+          "n": 3,
+          "minimo": 8.964757527000074,
+          "mediana": 9.690345872999842,
+          "maximo": 9.698697795000044,
+          "media": 9.451267064999987,
+          "desviacion_poblacional": 0.3440310902364693
+        }
+      },
+      "repeticiones_suficientes": true
+    },
+    {
+      "tecnologia": "Spark",
+      "consulta": "diaria",
+      "variante": "base",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "tipo_sensor": null,
+        "variable": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 39644,
+      "fases_segundos": {
+        "lectura_validacion": {
+          "n": 3,
+          "minimo": 7.698721977999867,
+          "mediana": 7.731966208999893,
+          "maximo": 7.748500245000287,
+          "media": 7.726396144000016,
+          "desviacion_poblacional": 0.020700051279621136
+        },
+        "procesamiento": {
+          "n": 3,
+          "minimo": 1.8923944799998935,
+          "mediana": 1.953505676000077,
+          "maximo": 2.5531871050002337,
+          "media": 2.133029087000068,
+          "desviacion_poblacional": 0.2981422642928639
+        },
+        "escritura": {
+          "n": 3,
+          "minimo": 0.29907081500005006,
+          "mediana": 0.3199823859999924,
+          "maximo": 0.5506178259997796,
+          "media": 0.389890342333274,
+          "desviacion_poblacional": 0.11397168202305495
+        },
+        "total": {
+          "n": 3,
+          "minimo": 9.951298468999994,
+          "mediana": 9.960877111000173,
+          "maximo": 10.835771139999906,
+          "media": 10.249315573333357,
+          "desviacion_poblacional": 0.41470514533523606
+        }
+      },
+      "repeticiones_suficientes": true
+    },
+    {
+      "tecnologia": "Spark",
+      "consulta": "diaria",
+      "variante": "shuffle2",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "tipo_sensor": null,
+        "variable": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 39644,
+      "fases_segundos": {
+        "lectura_validacion": {
+          "n": 3,
+          "minimo": 7.8291596760000175,
+          "mediana": 7.863366386000052,
+          "maximo": 7.863632981000137,
+          "media": 7.852053014333403,
+          "desviacion_poblacional": 0.016188400646937266
+        },
+        "procesamiento": {
+          "n": 3,
+          "minimo": 1.781583056999807,
+          "mediana": 1.9413066659999458,
+          "maximo": 1.9429258820000541,
+          "media": 1.8886052016666024,
+          "desviacion_poblacional": 0.07567897132812214
+        },
+        "escritura": {
+          "n": 3,
+          "minimo": 0.19587104299989733,
+          "mediana": 0.21032748500010712,
+          "maximo": 0.23998805000019274,
+          "media": 0.21539552600006573,
+          "desviacion_poblacional": 0.018363756993037033
+        },
+        "total": {
+          "n": 3,
+          "minimo": 9.840820485999757,
+          "mediana": 10.012073608000264,
+          "maximo": 10.01526713200019,
+          "media": 9.956053742000071,
+          "desviacion_poblacional": 0.08149264635621992
+        }
+      },
+      "repeticiones_suficientes": true
+    },
+    {
+      "tecnologia": "MongoDB",
+      "consulta": "sensores",
+      "variante": "indices_existentes",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 129,
+      "fases_segundos": {
+        "total": {
+          "n": 3,
+          "minimo": 0.2795327650001127,
+          "mediana": 0.2938443780003581,
+          "maximo": 0.3017232319998584,
+          "media": 0.2917001250001097,
+          "desviacion_poblacional": 0.009185226257910266
+        }
+      },
+      "repeticiones_suficientes": true
+    },
+    {
+      "tecnologia": "MongoDB",
+      "consulta": "diaria",
+      "variante": "indices_existentes",
+      "snapshot_id": "mongo-demo1m-20261130",
+      "filtros": {
+        "desde": null,
+        "hasta": null,
+        "sintetico": null,
+        "tipo_sensor": null,
+        "variable": null,
+        "zona_id": null
+      },
+      "registros_entrada": 1000008,
+      "cantidad_resultados": 39644,
+      "fases_segundos": {
+        "total": {
+          "n": 3,
+          "minimo": 5.34202135500027,
+          "mediana": 5.3427598329999455,
+          "maximo": 5.420437684999797,
+          "media": 5.368406291000004,
+          "desviacion_poblacional": 0.03679298672854437
+        }
+      },
+      "repeticiones_suficientes": true
+    }
+  ],
+  "comparaciones": [
+    {
+      "consulta": "sensores",
+      "a": [
+        "Spark",
+        "base"
+      ],
+      "b": [
+        "Spark",
+        "shuffle2"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    },
+    {
+      "consulta": "sensores",
+      "a": [
+        "Spark",
+        "base"
+      ],
+      "b": [
+        "MongoDB",
+        "indices_existentes"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    },
+    {
+      "consulta": "sensores",
+      "a": [
+        "Spark",
+        "shuffle2"
+      ],
+      "b": [
+        "MongoDB",
+        "indices_existentes"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    },
+    {
+      "consulta": "diaria",
+      "a": [
+        "Spark",
+        "base"
+      ],
+      "b": [
+        "Spark",
+        "shuffle2"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    },
+    {
+      "consulta": "diaria",
+      "a": [
+        "Spark",
+        "base"
+      ],
+      "b": [
+        "MongoDB",
+        "indices_existentes"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    },
+    {
+      "consulta": "diaria",
+      "a": [
+        "Spark",
+        "shuffle2"
+      ],
+      "b": [
+        "MongoDB",
+        "indices_existentes"
+      ],
+      "estado": "EQUIVALENTE",
+      "poblacion_equivalente": true,
+      "resultado_equivalente": true,
+      "limite": "Equivalencia semántica; totales de pipelines incluyen costes distintos. No se calcula ranking de motores."
+    }
+  ],
+  "tecnologias_sin_mediciones": [
+    "Hive",
+    "PostgreSQL"
+  ]
+}

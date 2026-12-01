@@ -1,0 +1,68 @@
+== Physical Plan ==
+InMemoryTableScan (1)
+   +- InMemoryRelation (2)
+         +- * Sort (12)
+            +- Exchange (11)
+               +- * HashAggregate (10)
+                  +- Exchange (9)
+                     +- * HashAggregate (8)
+                        +- * Project (7)
+                           +- InMemoryTableScan (3)
+                                 +- InMemoryRelation (4)
+                                       +- * Project (6)
+                                          +- Scan json  (5)
+
+
+(1) InMemoryTableScan
+Output [11]: [periodo_inicio#22191, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, cantidad_lecturas#22192L, valor_promedio#22193, valor_minimo#22194, valor_maximo#22195]
+Arguments: [periodo_inicio#22191, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, cantidad_lecturas#22192L, valor_promedio#22193, valor_minimo#22194, valor_maximo#22195]
+
+(2) InMemoryRelation
+Arguments: [periodo_inicio#22191, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, cantidad_lecturas#22192L, valor_promedio#22193, valor_minimo#22194, valor_maximo#22195], StorageLevel(disk, memory, 1 replicas), [periodo_inicio#20438 ASC NULLS FIRST, zona_id#19559 ASC NULLS FIRST, tipo_sensor#19560 ASC NULLS FIRST, variable#19561 ASC NULLS FIRST, unidad#19563 ASC NULLS FIRST, fuente#19565 ASC NULLS FIRST, sintetico#19566 ASC NULLS FIRST]
+
+(3) InMemoryTableScan
+Output [8]: [fecha_utc#19585, fuente#19565, sintetico#19566, tipo_sensor#19560, unidad#19563, valor#19584, variable#19561, zona_id#19559]
+Arguments: [fecha_utc#19585, fuente#19565, sintetico#19566, tipo_sensor#19560, unidad#19563, valor#19584, variable#19561, zona_id#19559]
+
+(4) InMemoryRelation
+Arguments: [lectura_id#19557, sensor_id#19558, zona_id#19559, tipo_sensor#19560, variable#19561, valor#19584, unidad#19563, fecha_utc#19585, fuente#19565, sintetico#19566], StorageLevel(disk, memory, 1 replicas)
+
+(5) Scan json
+Output [10]: [lectura_id#19557, sensor_id#19558, zona_id#19559, tipo_sensor#19560, variable#19561, valor#19562, unidad#19563, fecha_utc#19564, fuente#19565, sintetico#19566]
+Batched: false
+Location: InMemoryFileIndex [file:/tmp/smartcity-j3-snapshot-1m/datos.jsonl]
+ReadSchema: struct<lectura_id:string,sensor_id:string,zona_id:string,tipo_sensor:string,variable:string,valor:string,unidad:string,fecha_utc:string,fuente:string,sintetico:boolean>
+
+(6) Project [codegen id : 1]
+Output [10]: [lectura_id#19557, sensor_id#19558, zona_id#19559, tipo_sensor#19560, variable#19561, cast(valor#19562 as decimal(18,6)) AS valor#19584, unidad#19563, gettimestamp(fecha_utc#19564, yyyy-MM-dd'T'HH:mm:ss[.SSSSSS]X, TimestampType, try_to_timestamp, Some(UTC), false) AS fecha_utc#19585, fuente#19565, sintetico#19566]
+Input [10]: [lectura_id#19557, sensor_id#19558, zona_id#19559, tipo_sensor#19560, variable#19561, valor#19562, unidad#19563, fecha_utc#19564, fuente#19565, sintetico#19566]
+
+(7) Project [codegen id : 1]
+Output [8]: [zona_id#19559, tipo_sensor#19560, variable#19561, valor#19584, unidad#19563, fuente#19565, sintetico#19566, date_trunc(day, fecha_utc#19585, Some(UTC)) AS periodo_inicio#20438]
+Input [8]: [fecha_utc#19585, fuente#19565, sintetico#19566, tipo_sensor#19560, unidad#19563, valor#19584, variable#19561, zona_id#19559]
+
+(8) HashAggregate [codegen id : 1]
+Input [8]: [zona_id#19559, tipo_sensor#19560, variable#19561, valor#19584, unidad#19563, fuente#19565, sintetico#19566, periodo_inicio#20438]
+Keys [7]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566]
+Functions [4]: [partial_count(1), partial_avg(valor#19584), partial_min(valor#19584), partial_max(valor#19584)]
+Aggregate Attributes [5]: [count#20608L, sum#20609, count#20610L, min#20611, max#20612]
+Results [12]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, count#20613L, sum#20614, count#20615L, min#20616, max#20617]
+
+(9) Exchange
+Input [12]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, count#20613L, sum#20614, count#20615L, min#20616, max#20617]
+Arguments: hashpartitioning(periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, 2), ENSURE_REQUIREMENTS, [plan_id=3455]
+
+(10) HashAggregate [codegen id : 2]
+Input [12]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, count#20613L, sum#20614, count#20615L, min#20616, max#20617]
+Keys [7]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566]
+Functions [4]: [count(1), avg(valor#19584), min(valor#19584), max(valor#19584)]
+Aggregate Attributes [4]: [count(1)#20454L, avg(valor#19584)#20455, min(valor#19584)#20456, max(valor#19584)#20457]
+Results [11]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, count(1)#20454L AS cantidad_lecturas#20439L, avg(valor#19584)#20455 AS valor_promedio#20440, min(valor#19584)#20456 AS valor_minimo#20441, max(valor#19584)#20457 AS valor_maximo#20442]
+
+(11) Exchange
+Input [11]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, cantidad_lecturas#20439L, valor_promedio#20440, valor_minimo#20441, valor_maximo#20442]
+Arguments: rangepartitioning(periodo_inicio#20438 ASC NULLS FIRST, zona_id#19559 ASC NULLS FIRST, tipo_sensor#19560 ASC NULLS FIRST, variable#19561 ASC NULLS FIRST, unidad#19563 ASC NULLS FIRST, fuente#19565 ASC NULLS FIRST, sintetico#19566 ASC NULLS FIRST, 2), ENSURE_REQUIREMENTS, [plan_id=3459]
+
+(12) Sort [codegen id : 3]
+Input [11]: [periodo_inicio#20438, zona_id#19559, tipo_sensor#19560, variable#19561, unidad#19563, fuente#19565, sintetico#19566, cantidad_lecturas#20439L, valor_promedio#20440, valor_minimo#20441, valor_maximo#20442]
+Arguments: [periodo_inicio#20438 ASC NULLS FIRST, zona_id#19559 ASC NULLS FIRST, tipo_sensor#19560 ASC NULLS FIRST, variable#19561 ASC NULLS FIRST, unidad#19563 ASC NULLS FIRST, fuente#19565 ASC NULLS FIRST, sintetico#19566 ASC NULLS FIRST], true, 0

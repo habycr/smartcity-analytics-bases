@@ -1,0 +1,152 @@
+{
+  "version_contrato": "smartcity.spark.salidas.v1",
+  "run_id": "cli-S07",
+  "consulta": "S07",
+  "motor": "Apache Spark",
+  "version_motor": "4.0.1",
+  "fecha_ejecucion_utc": "2026-11-30T09:11:12.103142Z",
+  "snapshot_id": "fixture-23-sinteticas",
+  "parametros": {
+    "umbral_z": 3.0,
+    "min_observaciones": 3
+  },
+  "filtros": {
+    "zona_id": null,
+    "sintetico": null,
+    "desde": null,
+    "hasta": null,
+    "variable": null,
+    "tipo_sensor": null
+  },
+  "snapshot_verificacion": "Referencia proporcionada por el ejecutor; coordinar manifiesto de entrada con Edward",
+  "esquema_salida": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "lectura_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sensor_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "zona_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "tipo_sensor",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "variable",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valor",
+        "type": "decimal(18,6)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unidad",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fecha_utc",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "fuente",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "sintetico",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "cantidad_observaciones",
+        "type": "long",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "media_grupo",
+        "type": "decimal(22,10)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "desviacion_estandar",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "z_score",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "es_anomalia",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "estado",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "umbral_z",
+        "type": "double",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "min_observaciones",
+        "type": "integer",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "cantidad_resultados": 23,
+  "ruta_resultados": {
+    "parquet": "parquet",
+    "jsonl": "jsonl"
+  },
+  "formato": [
+    "parquet",
+    "jsonl"
+  ],
+  "estado": "COMPLETADO",
+  "metodo_analitico": "Z-score interno con desviación muestral",
+  "orden_archivos": "No garantizado; ordenar por claves de la consulta al consumir",
+  "representacion_jsonl": {
+    "decimal": "texto exacto con escala del esquema",
+    "timestamp": "UTC YYYY-MM-DDTHH:mm:ss.ffffffZ",
+    "null": "null explícito"
+  }
+}

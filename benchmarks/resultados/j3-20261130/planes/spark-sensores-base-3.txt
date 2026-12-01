@@ -1,0 +1,63 @@
+== Physical Plan ==
+InMemoryTableScan (1)
+   +- InMemoryRelation (2)
+         +- * Sort (11)
+            +- Exchange (10)
+               +- * HashAggregate (9)
+                  +- Exchange (8)
+                     +- * HashAggregate (7)
+                        +- InMemoryTableScan (3)
+                              +- InMemoryRelation (4)
+                                    +- * Project (6)
+                                       +- Scan json  (5)
+
+
+(1) InMemoryTableScan
+Output [2]: [sensor_id#10387, cantidad_lecturas#12290L]
+Arguments: [sensor_id#10387, cantidad_lecturas#12290L]
+
+(2) InMemoryRelation
+Arguments: [sensor_id#10387, cantidad_lecturas#12290L], StorageLevel(disk, memory, 1 replicas), [cantidad_lecturas#11267L DESC NULLS LAST, sensor_id#10387 ASC NULLS FIRST]
+
+(3) InMemoryTableScan
+Output [1]: [sensor_id#10387]
+Arguments: [sensor_id#10387]
+
+(4) InMemoryRelation
+Arguments: [lectura_id#10386, sensor_id#10387, zona_id#10388, tipo_sensor#10389, variable#10390, valor#10413, unidad#10392, fecha_utc#10414, fuente#10394, sintetico#10395], StorageLevel(disk, memory, 1 replicas)
+
+(5) Scan json
+Output [10]: [lectura_id#10386, sensor_id#10387, zona_id#10388, tipo_sensor#10389, variable#10390, valor#10391, unidad#10392, fecha_utc#10393, fuente#10394, sintetico#10395]
+Batched: false
+Location: InMemoryFileIndex [file:/tmp/smartcity-j3-snapshot-1m/datos.jsonl]
+ReadSchema: struct<lectura_id:string,sensor_id:string,zona_id:string,tipo_sensor:string,variable:string,valor:string,unidad:string,fecha_utc:string,fuente:string,sintetico:boolean>
+
+(6) Project [codegen id : 1]
+Output [10]: [lectura_id#10386, sensor_id#10387, zona_id#10388, tipo_sensor#10389, variable#10390, cast(valor#10391 as decimal(18,6)) AS valor#10413, unidad#10392, gettimestamp(fecha_utc#10393, yyyy-MM-dd'T'HH:mm:ss[.SSSSSS]X, TimestampType, try_to_timestamp, Some(UTC), false) AS fecha_utc#10414, fuente#10394, sintetico#10395]
+Input [10]: [lectura_id#10386, sensor_id#10387, zona_id#10388, tipo_sensor#10389, variable#10390, valor#10391, unidad#10392, fecha_utc#10393, fuente#10394, sintetico#10395]
+
+(7) HashAggregate [codegen id : 1]
+Input [1]: [sensor_id#10387]
+Keys [1]: [sensor_id#10387]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#11429L]
+Results [2]: [sensor_id#10387, count#11430L]
+
+(8) Exchange
+Input [2]: [sensor_id#10387, count#11430L]
+Arguments: hashpartitioning(sensor_id#10387, 8), ENSURE_REQUIREMENTS, [plan_id=2037]
+
+(9) HashAggregate [codegen id : 2]
+Input [2]: [sensor_id#10387, count#11430L]
+Keys [1]: [sensor_id#10387]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#11278L]
+Results [2]: [sensor_id#10387, count(1)#11278L AS cantidad_lecturas#11267L]
+
+(10) Exchange
+Input [2]: [sensor_id#10387, cantidad_lecturas#11267L]
+Arguments: rangepartitioning(cantidad_lecturas#11267L DESC NULLS LAST, sensor_id#10387 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2041]
+
+(11) Sort [codegen id : 3]
+Input [2]: [sensor_id#10387, cantidad_lecturas#11267L]
+Arguments: [cantidad_lecturas#11267L DESC NULLS LAST, sensor_id#10387 ASC NULLS FIRST], true, 0

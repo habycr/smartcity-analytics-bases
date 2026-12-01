@@ -1,0 +1,47 @@
+{
+  "version": "smartcity.snapshot.experimental.v1",
+  "snapshot_id": "mongo-demo1m-20261130",
+  "fecha_utc": "2026-11-30T08:52:09.746117Z",
+  "origen": {
+    "base": "smartcity_demo_1M",
+    "coleccion": "lecturas"
+  },
+  "archivo": "datos.jsonl",
+  "formato": "jsonl",
+  "sha256": "48a7378ee92523a41b1ba21e7e91210161f3b9794e6face8662a193eb67d30f9",
+  "bytes_jsonl_sin_compresion": 341318548,
+  "huella": {
+    "filas": 1000008,
+    "sumas_sha256": [
+      "9222557089634457528843239",
+      "9224373773122239731543362",
+      "9223287099278471466854661",
+      "9219367680596535130080694"
+    ]
+  },
+  "fuentes": {
+    "EPA AQS hourly 2025": 1000000,
+    "DEMO sintético": 8
+  },
+  "variables": {
+    "pm25": 1000004,
+    "pm10": 4
+  },
+  "naturaleza": {
+    "reales": 1000000,
+    "sinteticas": 8
+  },
+  "desde": "2025-01-01T06:00:00.000000Z",
+  "hasta": "2026-01-01T08:00:00.000000Z",
+  "segundos_extraccion_verificacion": 66.46354990999998,
+  "entorno": {
+    "python": "3.12.3",
+    "sistema": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "cpu_logicas": 8,
+    "memoria_total_bytes": 16394727424,
+    "memoria_disponible_bytes": 8586366976
+  },
+  "aislamiento": "dos barridos iguales; no transacción; requiere fuente sin escritores",
+  "estado": "VERIFICADO",
+  "propuesta": "Solo benchmark; curated y aprobación de contrato pendientes de Edward/Dylan"
+}
