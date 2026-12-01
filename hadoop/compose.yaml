@@ -1,0 +1,85 @@
+name: ${SMARTCITY_PROJECT:-smartcity_hadoop_s2}
+x-base: &base
+  image: smartcity-hadoop-hive:4.0.1-s2
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  platform: linux/amd64
+  init: true
+  restart: unless-stopped
+  networks: [smartcity]
+  environment: &entorno
+    HADOOP_HEAPSIZE_MAX: '256'
+    HADOOP_CLIENT_OPTS: '-Xmx256m -Duser.timezone=UTC'
+    HADOOP_OPTS: '-Djava.io.tmpdir=/data/tmp -Duser.timezone=UTC'
+    TZ: UTC
+  stop_grace_period: 40s
+  labels:
+    org.smartcity.component: hadoop-sprint2
+x-volume: &persistente
+  labels:
+    org.smartcity.component: hadoop-sprint2
+services:
+  namenode:
+    <<: *base
+    hostname: namenode
+    command: [namenode]
+    mem_limit: 512m
+    ports: ['127.0.0.1:9870:9870', '127.0.0.1:8020:8020']
+    volumes: [namenode:/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'hdfs dfsadmin -safemode get >/dev/null 2>&1']
+      interval: 30s
+      timeout: 20s
+      retries: 6
+  datanode1:
+    <<: *base
+    hostname: datanode1
+    command: [datanode]
+    mem_limit: 384m
+    volumes: [datanode1:/data]
+    depends_on:
+      namenode: {condition: service_healthy}
+  datanode2:
+    <<: *base
+    hostname: datanode2
+    command: [datanode]
+    mem_limit: 384m
+    volumes: [datanode2:/data]
+    depends_on:
+      namenode: {condition: service_healthy}
+  metastore:
+    <<: *base
+    hostname: metastore
+    command: [metastore]
+    mem_limit: 640m
+    volumes: [metastore:/data]
+    depends_on:
+      namenode: {condition: service_healthy}
+    healthcheck:
+      test: ['CMD-SHELL', 'bash -c "exec 3<>/dev/tcp/127.0.0.1/9083"']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+  hiveserver2:
+    <<: *base
+    hostname: hiveserver2
+    command: [hiveserver2]
+    mem_limit: 1200m
+    environment:
+      <<: *entorno
+      HADOOP_HEAPSIZE_MAX: '640'
+      HADOOP_CLIENT_OPTS: '-Xmx640m -Duser.timezone=UTC'
+    ports: ['127.0.0.1:10000:10000', '127.0.0.1:10002:10002']
+    volumes: [hiveserver2:/data]
+    depends_on:
+      metastore: {condition: service_healthy}
+volumes:
+  namenode: *persistente
+  datanode1: *persistente
+  datanode2: *persistente
+  metastore: *persistente
+  hiveserver2: *persistente
+networks:
+  smartcity:
+    driver: bridge

@@ -1,0 +1,11 @@
+.env
+__pycache__
+**/__pycache__
+runtime
+estado
+datos
+salidas
+evidencias
+datos_muestra
+pruebas
+*.log

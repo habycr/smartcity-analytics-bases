@@ -1,0 +1,6 @@
+# Entorno aislado; no instalar sobre .venv del sprint 1.
+pyarrow==20.0.0
+pymongo==4.19.0
+dnspython==2.9.2
+psycopg[binary]==3.2.3
+PyYAML==6.0.2

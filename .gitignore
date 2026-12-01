@@ -42,3 +42,11 @@ venv/
 /artifacts/
 /metastore_db/
 /derby.log
+
+# Estado, entornos y exportaciones locales Hadoop (solo muestra en Git)
+/.venv-hadoop/
+/hadoop/runtime/
+/hadoop/estado/
+/hadoop/datos/
+/hadoop/salidas/
+/hadoop/evidencias/

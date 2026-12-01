@@ -1,0 +1,3 @@
+{"evento_id": "muestra:HIVE-E0", "sensor_id": "DEMO-SA", "zona_id": "DEMO-Z1", "categoria": "prueba_funcional", "severidad": "demostracion", "fecha_utc": "2025-01-01T12:00:00Z", "fuente": "SIMULACION Hive H04 v1", "sintetico": true, "lectura_id": null}
+{"evento_id": "muestra:HIVE-E1", "sensor_id": "DEMO-SA", "zona_id": "DEMO-Z1", "categoria": "prueba_funcional", "severidad": "demostracion", "fecha_utc": "2025-01-01T12:01:00Z", "fuente": "SIMULACION Hive H04 v1", "sintetico": true, "lectura_id": null}
+{"evento_id": "muestra:HIVE-E2", "sensor_id": "DEMO-SB", "zona_id": "DEMO-Z2", "categoria": "prueba_funcional", "severidad": "demostracion", "fecha_utc": "2025-01-01T12:02:00Z", "fuente": "SIMULACION Hive H04 v1", "sintetico": true, "lectura_id": null}
