@@ -27,13 +27,13 @@ def main():
         conn=None
         try:
             gateway.jvm.java.lang.Class.forName('org.apache.hive.jdbc.HiveDriver')
-            conn=gateway.jvm.java.sql.DriverManager.getConnection('jdbc:hive2://127.0.0.1:10000/'+base,'hive','')
+            conn=gateway.jvm.java.sql.DriverManager.getConnection('jdbc:hive2://127.0.0.1:10000/'+base+';auth=noSasl','hive','')
             stmt=conn.createStatement()
             rs=stmt.executeQuery('SELECT COUNT(*) FROM lecturas');rs.next();n=rs.getLong(1);rs.close()
             if n!=a.cantidad:raise ValueError('Conteo JDBC incorrecto')
             rs=stmt.executeQuery('SELECT MIN(valor),MAX(valor) FROM lecturas');rs.next()
             extremos=[str(rs.getBigDecimal(i)) for i in (1,2)];rs.close();stmt.close()
-            reporte={'estado':'PASS','jdbc_url':'jdbc:hive2://127.0.0.1:10000/'+base,
+            reporte={'estado':'PASS','jdbc_url':'jdbc:hive2://127.0.0.1:10000/'+base+';auth=noSasl',
                 'java':gateway.jvm.java.lang.System.getProperty('java.version'),
                 'driver':conn.getMetaData().getDriverName(),'version_driver':conn.getMetaData().getDriverVersion(),
                 'driver_sha256':sha256(a.driver),'cantidad':n,'minimo_maximo_decimal':extremos,

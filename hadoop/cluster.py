@@ -4,6 +4,8 @@ El modo nativo ejecuta dos DataNodes reales, pero NO acredita dos contenedores.
 Todos los comandos efectivos y códigos se guardan en SMARTCITY_EVIDENCIA.
 """
 import argparse
+from contextlib import contextmanager
+import hashlib
 import getpass
 import json
 import os
@@ -233,8 +235,9 @@ class Cluster:
         return self.ejecutar([env['HADOOP_HOME']+'/bin/hdfs',*args],env=env,esperado=esperado)
 
     def hive(self, sql):
-        args = ['beeline','-u','jdbc:hive2://127.0.0.1:10000/default','-n','hive',
-                '--silent=true','--showHeader=false','--outputformat=tsv2','-e',sql]
+        args = ['beeline','-u','jdbc:hive2://127.0.0.1:10000/default;auth=noSasl','-n','hive',
+                '--silent=true','--showHeader=false','--outputformat=tsv2',
+                '-e','SET hive.variable.substitute=true;\n'+sql]
         if self.backend == 'compose':
             return self.ejecutar(['docker','compose','-p',self.proyecto,'-f',str(RAIZ/'hadoop/compose.yaml'),
                                   'exec','-T','-e','HADOOP_HEAPSIZE_MAX=256',
@@ -247,23 +250,73 @@ class Cluster:
         env['HADOOP_HEAPSIZE_MAX']='256'
         return self.ejecutar(args,env=env,timeout=1800)
 
+    @contextmanager
+    def _temporal_docker(self, carpeta):
+        """Reserva un nombre propio; nunca limpia temporales de otra operación."""
+        if carpeta not in ('transfer', 'descarga'):
+            raise ValueError('Carpeta temporal desconocida')
+        remoto = '/data/' + carpeta + '/' + uuid.uuid4().hex
+        self.compose('exec', '-T', 'namenode', 'mkdir', '-p', '/data/' + carpeta)
+        error = None
+        try:
+            yield remoto
+        except BaseException as exc:
+            error = exc
+            raise
+        finally:
+            try:
+                self.compose('exec', '-T', 'namenode', 'rm', '-f', '--', remoto)
+            except Exception as limpieza:
+                if error is None:
+                    raise
+                error.add_note('También falló la limpieza de ' + remoto + ': ' + str(limpieza))
+
+    @staticmethod
+    def _sha256(ruta):
+        with Path(ruta).open('rb') as archivo:
+            return hashlib.file_digest(archivo, 'sha256').hexdigest()
+
+    def _sha256_docker(self, remoto):
+        texto = self.compose('exec', '-T', 'namenode', 'sha256sum', '--', remoto)
+        resumen = texto.split()[0] if texto.split() else ''
+        if not re.fullmatch('[0-9a-f]{64}', resumen):
+            raise ValueError('SHA-256 Docker inválido')
+        return resumen
+
     def subir(self, origen, destino):
-        """Sin -f: nunca sobrescribe un archivo HDFS existente."""
+        """Sin -f: nunca sobrescribe HDFS. Verifica la copia Docker y la limpia."""
+        origen = Path(origen).resolve(strict=True)
+        if not origen.is_file():
+            raise ValueError('La carga requiere un archivo regular')
         if self.backend == 'local':
-            return self.hdfs('dfs','-put',str(Path(origen).resolve()),destino)
-        remoto='/data/transfer/'+uuid.uuid4().hex
-        self.compose('exec','-T','namenode','mkdir','-p','/data/transfer')
-        self.compose('cp',str(Path(origen).resolve()),'namenode:'+remoto)
-        return self.hdfs('dfs','-put',remoto,destino)
+            return self.hdfs('dfs', '-put', str(origen), destino)
+        esperado = self._sha256(origen)
+        with self._temporal_docker('transfer') as remoto:
+            self.compose('cp', str(origen), 'namenode:' + remoto)
+            if self._sha256_docker(remoto) != esperado:
+                raise ValueError('SHA-256 de la copia Docker difiere del origen')
+            return self.hdfs('dfs', '-put', remoto, destino)
 
     def descargar(self, origen, destino):
-        destino=Path(destino)
-        if destino.exists():raise ValueError('Descarga requiere archivo nuevo')
-        if self.backend == 'local':return self.hdfs('dfs','-get',origen,str(destino))
-        remoto='/data/descarga/'+uuid.uuid4().hex
-        self.compose('exec','-T','namenode','mkdir','-p','/data/descarga')
-        self.hdfs('dfs','-get',origen,remoto)
-        return self.compose('cp','namenode:'+remoto,str(destino))
+        """Descarga íntegra a archivo nuevo; falla sin publicar copias parciales."""
+        destino = Path(destino)
+        if destino.exists() or destino.is_symlink():
+            raise ValueError('Descarga requiere archivo nuevo')
+        if self.backend == 'local':
+            return self.hdfs('dfs', '-get', origen, str(destino))
+        # No crear un árbol temporal por intentar descargar un directorio.
+        self.hdfs('dfs', '-test', '-f', origen)
+        with self._temporal_docker('descarga') as remoto:
+            self.hdfs('dfs', '-get', origen, remoto)
+            esperado = self._sha256_docker(remoto)
+            with tempfile.TemporaryDirectory(prefix='.smartcity-descarga-', dir=destino.parent) as carpeta:
+                temporal = Path(carpeta) / 'datos'
+                resultado = self.compose('cp', 'namenode:' + remoto, str(temporal))
+                if self._sha256(temporal) != esperado:
+                    raise ValueError('SHA-256 de la descarga Docker difiere del origen')
+                # Publicación exclusiva: link falla si otro proceso creó el destino.
+                os.link(temporal, destino)
+                return resultado
 
     def esperar(self, tipo, segundos=180):
         fin = time.monotonic()+segundos

@@ -1,0 +1,6 @@
+# Entorno de aceptación separado del de hadoop/requirements-spark.txt.
+# Reutiliza los contratos y versiones originales del dashboard sin editarlos.
+-r ../app/requirements.txt
+-r ../app/requirements-hive.txt
+-r ../spark/requirements.txt
+playwright==1.58.0

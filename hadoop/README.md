@@ -18,7 +18,8 @@ no acredita su ejecución; consulte esa matriz antes de presentar resultados.
 
 Requisitos del host: Python 3.12 con `venv`, Docker Engine y plugin Compose v2
 operativos, red para descargar la imagen (~1.15 GB comprimida), unos 6 GB libres
-para imágenes/estado/datos y al menos 3 GB de memoria disponible para el stack.
+para imágenes/estado/datos y al menos 4 GB de memoria disponible para el stack y sus clientes CLI.
+Spark y el navegador necesitan memoria adicional.
 La primera extracción puede necesitar más espacio temporal. Verifique recursos
 antes de iniciar. Docker debe poder usarse desde su sesión; no cambie permisos
 del socket a acceso público. Instalación: [guía oficial Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
@@ -207,3 +208,28 @@ Guías: [arquitectura](../docs/hadoop/arquitectura_hdfs_hive.md),
 [contratos e integración](../docs/hadoop/integracion_sprint2.md),
 [DBeaver/navegador](../docs/hadoop/guia_dbeaver_hdfs.md),
 [defensa](../docs/hadoop/defensa_dylan.md).
+
+## Compatibilidad con el dashboard integrado (PR #6)
+
+La configuración actual de HiveServer2 usa Thrift **NOSASL**, compatible con el
+transporte del adaptador original de Fabio. JDBC/Beeline/DBeaver deben añadir
+`;auth=noSasl` a su URL. Compose monta `config/hive-site.xml` en HiveServer2:
+los cambios de configuración no requieren reconstruir la imagen.
+
+Las consultas parametrizadas del dashboard están en `hadoop/hive/dashboard/`.
+Configurar `SMARTCITY_HIVE_QUERIES` con su ruta absoluta y `SMARTCITY_HIVE_DB`
+con la base del snapshot; no usar el directorio `hadoop/hive/consultas/` en ese
+adaptador. Los SQL originales y el CLI siguen disponibles para CLI/DBeaver.
+
+La sustitución `hive.variable.substitute` está desactivada por defecto para
+preservar literales PyHive. `Cluster.hive()` la activa únicamente dentro de su
+propia sesión CLI para ejecutar los SQL originales con `hivevar`.
+
+Las transferencias Docker verifican SHA-256 y eliminan únicamente su archivo
+UUID en `finally`. No se limpian temporales antiguos ni volúmenes; una limpieza
+fallida se informa y nunca sustituye la excepción original de la operación.
+Una operación HDFS puede haber terminado antes de que falle su limpieza: el
+error no autoriza sobrescribir ni repetir una carga sobre el mismo destino.
+
+Véanse los contratos, evidencias, comandos Ubuntu y límites de aceptación en
+[compatibilidad_dashboard_sprint2.md](../docs/hadoop/compatibilidad_dashboard_sprint2.md).
