@@ -30,8 +30,8 @@ No dependen de que sobreviva el entorno Python temporal.
    `org.apache.hive:hive-jdbc:4.0.1:standalone`. No mezcle versiones de jars.
 2. Driver class: `org.apache.hive.jdbc.HiveDriver`.
 3. Host `127.0.0.1`, puerto `10000`, database `smartcity_fixture_hadoop_v1`.
-   URL: `jdbc:hive2://127.0.0.1:10000/smartcity_fixture_hadoop_v1`.
-4. Autenticación de laboratorio NONE, usuario `hive`, contraseña vacía. Sin
+   URL: `jdbc:hive2://127.0.0.1:10000/smartcity_fixture_hadoop_v1;auth=noSasl`.
+4. Autenticación de laboratorio NOSASL (URL `;auth=noSasl`), usuario `hive`, contraseña vacía. Sin
    Kerberos/SSL/HTTP transport. Los puertos están limitados a loopback; no es una
    configuración de autenticación para producción.
 5. Test Connection; abrir editor SQL asociado a esta conexión y ejecutar:
@@ -131,3 +131,12 @@ git status --short --branch
 
 Antes de push/PR, Javier y Dylan pueden guardar sus capturas reales de conexión,
 resultados H01–H05 y dos DataNodes dentro de la carpeta externa de evidencias.
+
+La conexión NOSASL corresponde a la corrección de compatibilidad con el
+transporte original de Fabio posterior al PR #6. La URL previa sin
+`auth=noSasl` usaba SASL `NONE`; debe actualizarse en DBeaver. No se modifica
+el workspace de DBeaver automáticamente. Los SQL expandidos por `--solo-sql`
+siguen siendo ejecutables; para ejecutar plantillas `hivevar` directamente,
+activar `SET hive.variable.substitute=true` solo en esa sesión de confianza.
+El dashboard conserva la sustitución desactivada para que `${...}` dentro de
+un filtro permanezca como texto literal.

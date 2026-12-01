@@ -65,13 +65,15 @@ services:
     <<: *base
     hostname: hiveserver2
     command: [hiveserver2]
-    mem_limit: 1200m
+    mem_limit: 1600m
     environment:
       <<: *entorno
       HADOOP_HEAPSIZE_MAX: '640'
       HADOOP_CLIENT_OPTS: '-Xmx640m -Duser.timezone=UTC'
     ports: ['127.0.0.1:10000:10000', '127.0.0.1:10002:10002']
-    volumes: [hiveserver2:/data]
+    volumes:
+      - hiveserver2:/data
+      - ./config/hive-site.xml:/opt/smartcity/conf/hive-site.xml:ro
     depends_on:
       metastore: {condition: service_healthy}
 volumes:
