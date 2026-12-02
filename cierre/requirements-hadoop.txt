@@ -1,0 +1,6 @@
+# Cierre integral, Python 3.12 / Java 17; separado del entorno Sprint 1.
+-r ../hadoop/requirements.txt
+-r ../spark/requirements.txt
+PyHive==0.7.0
+thrift==0.22.0
+python-dotenv==1.2.4
