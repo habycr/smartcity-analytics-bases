@@ -561,3 +561,18 @@ total; [matriz tecnológica](comparacion_tecnologica.md). J4 publica salidas con
 run_id según [contrato propuesto](contrato_salidas_spark.md). Quedan curated,
 dos fuentes, años suficientes y consumo integrado por Fabio. Evidencia S07/S09:
 [RESULTADOS_S07_S09.md](../spark/pruebas/RESULTADOS_S07_S09.md).
+
+
+## Actualización de integración — 02/12/2026
+
+El texto y benchmark J3 anteriores se conservan como historial. El cierre actual
+ejecutó ETL real desde HDFS (2.071.956 aceptadas), S01–S10 nuevas en Ubuntu,
+publicaciones y tres recálculos desde dashboard, con EPA/NOAA y SIM identificada.
+PostgreSQL privado tiene dos millones EPA; Hive consulta el snapshot HDFS nuevo.
+El benchmark ya incluye cuatro motores sobre los mismos dos millones EPA; no
+sustituye retrospectivamente los resultados J3 ni iguala índices/formatos/cachés.
+Ver [informe A–N](informe_cierre_integral_20261202.md),
+[contrato propuesto](contrato_sprint2.md) y [reproducción](../cierre/README.md).
+S04 permanece sintético; S09 compara cobertura NOAA 2024/2025, con cautela sobre
+porcentajes Celsius y años incompletos. El acceso PostgreSQL compartido sigue
+BLOCKED y la defensa oral/revisión AF/AC son pendientes humanos.

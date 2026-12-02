@@ -1,5 +1,7 @@
 # Comparación tecnológica — propuesta J3
 
+> Historial: esta comparación conserva el experimento J3 del 30/11. El cierre del 02/12 añade un benchmark EPA de cuatro motores con otro protocolo y población; consultar la actualización fechada al final antes de interpretar los pendientes históricos.
+
 Responsable de consolidación: Javier. Aportes cuantitativos PostgreSQL: Fabio;
 Hive/Hadoop: Dylan. Integración de fuentes y calidad: Edward. No es un acuerdo
 experimental aprobado por todo el equipo. Resultados de Javier y límites en
@@ -65,3 +67,49 @@ Referencias primarias para ampliar la matriz: [PostgreSQL](https://www.postgresq
 [HDFS](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html),
 [Hive](https://hive.apache.org/),
 [Spark 4.0.1](https://spark.apache.org/docs/4.0.1/sql-performance-tuning.html).
+
+
+## Actualización 02/12/2026 — cierre con EPA real
+
+Población idéntica **2.000.000 EPA reales, 248 sensores**, conteo y orden
+contrastados con Arrow antes de aceptar cada medición. Una sesión por motor,
+un calentamiento y tres repeticiones medidas de cliente hasta recuperar agregados.
+
+| Motor / variante | Calentamiento (s) | Repeticiones (s) | Mediana (s) |
+|---|---:|---|---:|
+| PostgreSQL_temporal | 0.534858 | 0.494765, 0.500406, 0.489505 | 0.494765 |
+| MongoDB | 4.133538 | 1.107743, 1.057020, 1.040240 | 1.057020 |
+| Hive | 4.645698 | 4.455204, 4.453508, 4.461884 | 4.455204 |
+| Spark | 4.213226 | 0.627224, 0.521984, 0.376923 | 0.521984 |
+| Spark_persistido | 0.430326 | 0.365165, 0.323096, 0.287054 | 0.323096 |
+
+Carga PG TEMP + ANALYZE: **112.942675 s**; preparación Spark persistido: **0.875439 s**, excluidas de las medianas pero reportadas por separado.
+
+Versiones: PG 16.15, Mongo 8.0.38, Hive 4.0.1, Spark 4.0.1, Java 17.0.21.1.
+Intel i5-1135G7 @2.40GHz, ocho CPU lógicas, 16.390.160.384 bytes de RAM
+utilizable, sin swap, un disco ADATA XPG EX500. Spark local[2], heap 1536 MiB;
+contenedores NN/DN 1 GiB cada uno, HMS 640 MiB y HS2 1600 MiB.
+
+PG usa una TEMP sin índices de diez columnas; Mongo BSON con sus índices;
+Hive Parquet HDFS y MR local; Spark Parquet local y variante sensor_id persistida.
+El Parquet de entrada contiene además NOAA/SIM, filtrados explícitamente; solo se
+comparan los mismos dos millones EPA. No se vació la caché OS ni se igualaron
+formatos, índices, recursos o planes. Inicio, carga y persistencia no se confunden
+con consulta. Los planes/versiones completos están en benchmark-cuatro-motores.json.
+Son mediciones cálidas del núcleo COUNT y este equipo, no ranking universal.
+No se incluyen la validación completa del contrato S01, CLI ni publicación.
+Las variantes Spark se interpretan separadas, sin ocultar el coste de preparación.
+
+Spark: 69 etapas registradas, shuffle leído 191590 bytes y escrito 113910 bytes; spill memoria 0 y disco 0 bytes. CPU executor acumulada 5.343207 s.
+Son contadores de toda la aplicación: incluyen calentamientos, repeticiones de ambas variantes y preparación; no equivalen a una consulta ni a tiempo pared.
+
+El ensayo J3 previo queda preservado; población, fecha y condiciones son distintas.
+[Informe completo](informe_cierre_integral_20261202.md).
+
+
+Recursos del benchmark: 42 muestras cada dos segundos, iniciadas durante COPY PG
+y cubriendo la fase Spark. Mayor VmHWM leído: cliente Python 151.088 KiB y JVM
+811.292 KiB; no son memoria total única del host ni picos completos de los otros
+servidores. Los HWM de Mongo/Streamlit incluyen actividad previa de la sesión.
+Detalle: benchmark-recursos.jsonl y benchmark-recursos-resumen.json. El host
+mantuvo IDE/navegador y actividad ajena; no fue un entorno de laboratorio aislado.
