@@ -132,7 +132,13 @@ def consolidar_publicaciones(
          snapshot_id, *([None] * (len(_ESQUEMA) - 3)))
         for consulta in _CONSULTAS if consulta not in resumenes
     ]
-    reporte = sesion.createDataFrame(sin_publicacion, _ESQUEMA)
-    for resumen in resumenes.values():
+    marcos = list(resumenes.values())
+    for fila in sin_publicacion:
+        marcos.append(sesion.range(1).select(*(
+            F.lit(valor).cast(campo.dataType).alias(campo.name)
+            for campo, valor in zip(_ESQUEMA, fila)
+        )))
+    reporte = marcos[0]
+    for resumen in marcos[1:]:
         reporte = reporte.unionByName(resumen)
     return reporte.orderBy("consulta")
