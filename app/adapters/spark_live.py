@@ -29,7 +29,7 @@ _PARAM_FLAGS = {
 
 
 def configured(config, mode):
-    interpreter = config.spark_python or ROOT / ".venv-spark" / "bin" / "python"
+    interpreter = config.spark_python or ROOT / ".venv-spark" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     return interpreter.is_file() and os.access(interpreter, os.X_OK) and (
         mode == "Demo" or bool(config.spark_input and config.spark_snapshot)
     )
@@ -38,6 +38,8 @@ def configured(config, mode):
 def execute(spec, filters, params, config, mode):
     if spec.id not in spark.APPROVED_IDS - {"S10"} or not configured(config, mode):
         raise Unavailable("El cálculo requiere un intérprete Spark y una entrada curated con snapshot aprobados.")
+    if mode == "Demo" and spec.id in {"S02", "S08"}:
+        raise NoCoverage("S02/S08 requieren el Parquet de eventos del ETL; usa modo Conectado.")
     if filters.naturaleza == "desconocido" or mode == "Demo" and filters.naturaleza != "sintetico":
         raise NoCoverage("El contrato Spark exige naturaleza conocida. Selecciona Simulado para calcular en demo.")
     if not _SLOT.acquire(blocking=False):
@@ -50,7 +52,7 @@ def execute(spec, filters, params, config, mode):
 
 
 def _calculate(work, spec, filters, params, config, mode):
-    interpreter = (config.spark_python or ROOT / ".venv-spark" / "bin" / "python").absolute()
+    interpreter = (config.spark_python or ROOT / ".venv-spark" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")).absolute()
     if mode == "Demo":
         path, kind, snapshot = work / "lecturas.jsonl", "jsonl", "dashboard-simulado-noviembre-2025-2026"
         with path.open("w", encoding="utf-8") as file:
@@ -58,6 +60,8 @@ def _calculate(work, spec, filters, params, config, mode):
                 file.write(json.dumps(row, ensure_ascii=False) + "\n")
     else:
         path, kind, snapshot = config.spark_input.absolute(), config.spark_input_format, config.spark_snapshot
+        if spec.id in {"S02", "S08"}:
+            path, kind = path.parent / "eventos", "parquet"
         if not path.exists():
             raise Unavailable("No está disponible la entrada curated configurada.")
     run_id = f"dashboard-{spec.id}-{uuid4().hex[:10]}"
@@ -76,14 +80,19 @@ def _calculate(work, spec, filters, params, config, mode):
             arguments.append(f"{_PARAM_FLAGS[name]}={value}")
     if params.get("perfil_movilidad"):
         arguments.append("--perfil-movilidad")
-    environment = {key: os.environ[key] for key in ("PATH", "JAVA_HOME", "LANG", "LC_ALL") if key in os.environ}
+    environment = {key: os.environ[key] for key in ("PATH", "JAVA_HOME", "HADOOP_HOME", "PYSPARK_SUBMIT_ARGS", "LANG", "LC_ALL", "SystemRoot", "WINDIR", "TEMP", "TMP", "USERPROFILE", "COMSPEC", "PATHEXT") if key in os.environ}
     environment.update(SPARK_LOCAL_IP="127.0.0.1", PYSPARK_PYTHON=str(interpreter),
                        PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(work), SPARK_LOCAL_DIRS=str(work))
-    with Popen(arguments, cwd=ROOT, env=environment, start_new_session=True, stdout=DEVNULL, stderr=DEVNULL) as process:
+    with Popen(arguments, cwd=ROOT, env=environment, start_new_session=(os.name != "nt"), stdout=DEVNULL, stderr=DEVNULL) as process:
         try:
             status = process.wait(timeout=config.spark_timeout)
         except TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
+            if os.name == "nt":
+                from subprocess import run
+                run(["taskkill", "/PID", str(process.pid), "/T", "/F"], stdout=DEVNULL, stderr=DEVNULL, check=False)
+                if process.poll() is None: process.kill()
+            else:
+                os.killpg(process.pid, signal.SIGKILL)
             raise NoCoverage("Spark excedió el tiempo de espera. Acota la población y reintenta.") from None
     if status:
         raise ValueError("Spark rechazó la entrada o los parámetros.")

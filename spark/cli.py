@@ -5,6 +5,8 @@ import argparse
 from pyspark.sql import SparkSession
 
 from spark.consultas.S01 import sensores_mas_informacion
+from spark.consultas.S02 import distribucion_geografica
+from spark.consultas.S08 import agrupamiento_categorias
 from spark.consultas.S03 import evolucion_temporal
 from spark.consultas.S04 import correlacion_variables
 from spark.consultas.S05 import perfil_horario_movilidad, ranking_zonas
@@ -19,8 +21,8 @@ from spark.reporte_consolidado import consolidar_publicaciones
 def crear_parser(*, exportacion=False):
     parser = argparse.ArgumentParser(description="Analítica Spark UTC y reporte consolidado S10")
     parser.add_argument("--consulta", choices=CONSULTAS, default="S01")
-    parser.add_argument("--entrada", help="Ruta de lecturas; obligatoria salvo en S10")
-    parser.add_argument("--formato", choices=("jsonl", "parquet"), help="Formato de lecturas; obligatorio salvo en S10")
+    parser.add_argument("--entrada", help="Ruta Parquet de eventos para S02/S08; lecturas para otras consultas; no aplica a S10")
+    parser.add_argument("--formato", choices=("jsonl", "parquet"), help="Formato de entrada; obligatorio salvo en S10")
     parser.add_argument("--publicaciones", help="S10: directorio de publicaciones Spark")
     parser.add_argument("--run-origen", action="append", help="S10: run_id de origen; repetir por consulta")
     parser.add_argument("--desde")
@@ -30,7 +32,7 @@ def crear_parser(*, exportacion=False):
     parser.add_argument("--granularidad", choices=("hora", "dia", "mes"), help="S03/S04/S06; por defecto dia")
     parser.add_argument("--variable", help="S03/S05/S06/S07/S09; coincidencia exacta")
     parser.add_argument("--tipo-sensor", help="S03/S05/S06/S07/S09; coincidencia exacta")
-    parser.add_argument("--fuente", help="S05: fuente de las lecturas (coincidencia exacta)")
+    parser.add_argument("--fuente", help="S02/S05/S08: fuente de los datos (coincidencia exacta)")
     parser.add_argument("--perfil-movilidad", action="store_true", default=None,
                         help="S05: conteo horario para una variable de movilidad declarada")
     parser.add_argument("--variable-x", help="S04: primera variable, obligatoria")
@@ -65,9 +67,9 @@ def validar_argumentos(parser, args):
         parser.error("Se requieren --entrada y --formato para las consultas de lecturas")
     aplicables = {"granularidad": ("S03", "S04", "S06"), "variable": ("S03", "S05", "S06", "S07", "S09"),
                   "tipo_sensor": ("S03", "S05", "S06", "S07", "S09"), "ventana_periodos": ("S06",),
-                  "desde": ("S01", "S03", "S04", "S05", "S06", "S07"),
-                  "hasta": ("S01", "S03", "S04", "S05", "S06", "S07"),
-                  "fuente": ("S05",), "perfil_movilidad": ("S05",),
+                  "desde": ("S01", "S02", "S08", "S03", "S04", "S05", "S06", "S07"),
+                  "hasta": ("S01", "S02", "S08", "S03", "S04", "S05", "S06", "S07"),
+                  "fuente": ("S05", "S02", "S08"), "perfil_movilidad": ("S05",),
                   "publicaciones": ("S10",), "run_origen": ("S10",),
                   "umbral_z": ("S07",), "min_observaciones": ("S07",)}
     aplicables.update({n: ("S04",) for n in ("variable_x", "variable_y", "unidad_x", "unidad_y",
@@ -127,6 +129,13 @@ def ejecutar_consulta(lecturas, args):
 
 
 def ejecutar_fuente(sesion, args):
+    if args.consulta in ("S02", "S08"):
+        if args.formato != "parquet":
+            raise ValueError("S02/S08 requieren Parquet curated de eventos")
+        eventos = sesion.read.parquet(args.entrada)
+        funcion = distribucion_geografica if args.consulta == "S02" else agrupamiento_categorias
+        return funcion(eventos, desde=args.desde, hasta=args.hasta, zona_id=args.zona_id,
+                       sintetico={"todos": None, "reales": False, "sinteticos": True}[args.datos], fuente=args.fuente)
     if args.consulta == "S10":
         return consolidar_publicaciones(sesion, args.publicaciones, args.run_origen,
                                        snapshot_id=getattr(args, "snapshot_id", None))
