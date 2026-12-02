@@ -16,8 +16,10 @@ from app.contracts import NoCoverage, Unavailable
 VERSION = "smartcity.spark.salidas.v1"
 RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")
 DECIMAL = re.compile(r"decimal\(([0-9]+),([0-9]+)\)")
-APPROVED_IDS = frozenset({"S01", "S03", "S04", "S05", "S06", "S07", "S09", "S10"})
+APPROVED_IDS = frozenset({"S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"})
 SORT = {
+    "S02": (("cantidad_eventos", "descending"), ("zona_id", "ascending")),
+    "S08": (("cantidad_eventos", "descending"), ("categoria", "ascending")),
     "S01": (("cantidad_lecturas", "descending"), ("sensor_id", "ascending")),
     "S03": (("periodo_inicio", "ascending"),),
     "S05": (("posicion", "ascending"), ("zona_id", "ascending")),

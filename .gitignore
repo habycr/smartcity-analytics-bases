@@ -50,3 +50,6 @@ venv/
 /hadoop/datos/
 /hadoop/salidas/
 /hadoop/evidencias/
+
+# Entorno privado dashboard (sprint 2)
+/.venv-dashboard/

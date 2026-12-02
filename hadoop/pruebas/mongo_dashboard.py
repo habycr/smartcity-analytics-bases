@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 
 from pymongo import MongoClient
@@ -14,7 +15,7 @@ from app.services.queries import run
 
 
 def probar(salida, base='smartcity_integracion'):
-    config = Config(mode='Conectado', timeout=60, mongo_uri='mongodb://127.0.0.1:27017', mongo_db=base)
+    config = Config(mode='Conectado', timeout=60, mongo_uri=os.getenv('SMARTCITY_MONGO_URI','mongodb://127.0.0.1:27017'), mongo_db=base)
     resultados=[]
     def caso(nombre, fn):
         try: detalle=fn(); resultados.append({'caso':nombre,'estado':'PASS','detalle':detalle})

@@ -14,8 +14,17 @@ def referencia(raiz,consulta,params):
     cont=Counter();fuentes=defaultdict(set);naturaleza=defaultdict(Counter);sumas=defaultdict(Decimal)
     def fecha(x):return datetime.fromisoformat(x).replace(tzinfo=timezone.utc) if x else None
     d,h=fecha(params.get('desde')),fecha(params.get('hasta'))
-    parquet=pq.ParquetFile(raiz/'curated'/tabla/'datos.parquet')
-    for lote in parquet.iter_batches(batch_size=4096):
+    folder=raiz/'curated'/tabla
+    parts=sorted(folder.glob('part-*.parquet'))
+    single=folder/'datos.parquet'
+    if single.exists() and parts:raise ValueError('Layout Parquet ambiguo: datos y partes')
+    paths=parts or ([single] if single.is_file() else [])
+    if not paths:raise ValueError('Sin archivos Parquet: '+str(folder))
+    def lotes():
+        for path in paths:
+            with pq.ParquetFile(path) as parquet:
+                yield from parquet.iter_batches(batch_size=4096)
+    for lote in lotes():
         for r in lote.to_pylist():
             f=r['fecha_utc']
             if (d and f<d) or (h and f>=h):continue
