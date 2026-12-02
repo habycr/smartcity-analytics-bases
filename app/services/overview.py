@@ -29,8 +29,8 @@ class Metric:
     def population(self):
         if self.key in {"sensores", "activos", "inactivos"}:
             return "Catálogo de sensores"
-        if self.field == "evento_id":
-            return "Eventos únicos de la categoría"
+        if self.field in {"evento_id", "alerta_id", "incidente_id"}:
+            return "Eventos, alertas o incidentes únicos según indicador"
         return "Observaciones canónicas filtradas"
 
     @property
@@ -59,14 +59,14 @@ METRICS = (
     Metric("vehiculos", "Movilidad", "Vehículos detectados", "vehículos", "vehiculos", "Suma de conteos por intervalos no solapados. Puede contar el mismo vehículo en otros intervalos."),
     Metric("velocidad", "Movilidad", "Velocidad promedio", "km/h", "velocidad", "Media ponderada por la cantidad de observaciones válidas."),
     Metric("congestion", "Movilidad", "Congestión promedio", "%", "congestion", "Media de observaciones del indicador porcentual simulado."),
-    Metric("incidentes", "Movilidad", "Accidentes e incidentes", "eventos", "evento_id", "Eventos únicos de categoría Movilidad en la ventana."),
+    Metric("incidentes", "Movilidad", "Accidentes e incidentes", "incidentes", "incidente_id", "Incidentes de movilidad únicos en curated; en demo, eventos de movilidad."),
     Metric("tiempo_viaje", "Movilidad", "Tiempo medio de recorrido", "min", "tiempo_viaje", "Media de las duraciones válidas de viajes."),
     Metric("temperatura", "Ambiente", "Temperatura promedio", "°C", "temperatura", "Media de observaciones compatibles ponderada por conteo."),
     Metric("pm25", "Ambiente", "PM2.5 promedio", "µg/m³", "pm25", "Suma de valores entre lecturas de una única fuente y unidad compatibles."),
     Metric("pm10", "Ambiente", "PM10 promedio", "µg/m³", "pm10", "Suma de valores entre lecturas de una única fuente y unidad compatibles."),
     Metric("co2", "Ambiente", "CO₂ promedio", "ppm", "co2", "Media de las lecturas de CO₂ en ppm."),
     Metric("humedad", "Ambiente", "Humedad promedio", "%", "humedad", "Media de las lecturas de humedad relativa."),
-    Metric("ambientales", "Ambiente", "Alertas ambientales", "alertas", "evento_id", "Alertas únicas de categoría Ambiental. En demo son académicas."),
+    Metric("ambientales", "Ambiente", "Alertas ambientales", "alertas", "alerta_id", "Alertas de variables ambientales en curated; en demo, eventos ambientales académicos."),
     Metric("energia_intervalo", "Energía", "Consumo total", "kWh", "energia_intervalo", "Suma de energía incremental en intervalos no solapados."),
     Metric("energia_zona", "Energía", "Consumo promedio por zona", "kWh", "energia_intervalo", "Consumo total entre zonas con observaciones."),
     Metric("energia_hora", "Energía", "Consumo por hora observada", "kWh", "energia_intervalo", "Consumo total entre horas UTC distintas con observaciones. El perfil muestra la suma por hora del día."),
@@ -76,7 +76,7 @@ METRICS = (
     Metric("mediciones", "IoT", "Mediciones recibidas", "lecturas", "lectura_id", "Filas de una sola población canónica de observaciones."),
     Metric("activos", "IoT", "Sensores activos", "sensores", "estado", "Estado activo del catálogo, independiente de la actividad en una ventana."),
     Metric("inactivos", "IoT", "Sensores inactivos", "sensores", "estado", "Estado inactivo del catálogo."),
-    Metric("alertas", "IoT", "Alertas generadas", "alertas", "evento_id", "Identificadores únicos de alertas en una sola población."),
+    Metric("alertas", "IoT", "Alertas generadas", "alertas", "alerta_id", "Identificadores únicos de alertas en una sola población."),
     Metric("minuto", "IoT", "Lecturas por minuto", "lecturas/min", "lectura_id", "Mediciones divididas entre los minutos de la ventana cubierta."),
     Metric("hora", "IoT", "Lecturas por hora", "lecturas/h", "lectura_id", "Mediciones divididas entre las horas de la ventana cubierta."),
     Metric("dia", "IoT", "Lecturas por día", "lecturas/día", "lectura_id", "Mediciones divididas entre los días de la ventana cubierta."),

@@ -1,0 +1,89 @@
+# Archivos del cierre integral
+
+Base `500610ea5a77fbf9216e2beec5f61b3f28cc3909`, rama
+`feature/sprint2-cierre-integral-edward`. A = creado; M = modificado frente a base.
+La autoría de Edward se conserva en sus archivos; los cambios protegidos de Fabio
+se enumeran en el informe y recibieron autorización expresa. Datos, binarios,
+venvs, respaldos, logs y capturas no se agregan al repositorio.
+
+| Estado | Archivo |
+|---|---|
+| M | [.gitignore](../.gitignore) |
+| A | [app/adapters/curated.py](../app/adapters/curated.py) |
+| M | [app/adapters/spark.py](../app/adapters/spark.py) |
+| M | [app/adapters/spark_live.py](../app/adapters/spark_live.py) |
+| M | [app/catalog.py](../app/catalog.py) |
+| M | [app/services/overview.py](../app/services/overview.py) |
+| M | [app/streamlit_app.py](../app/streamlit_app.py) |
+| M | [app/views/visuals.py](../app/views/visuals.py) |
+| A | [cierre/README.md](../cierre/README.md) |
+| A | [cierre/__init__.py](../cierre/__init__.py) |
+| A | [cierre/auditar_epa.py](../cierre/auditar_epa.py) |
+| A | [cierre/benchmark.py](../cierre/benchmark.py) |
+| A | [cierre/conciliar_spark.py](../cierre/conciliar_spark.py) |
+| A | [cierre/dashboard_ui.py](../cierre/dashboard_ui.py) |
+| A | [cierre/hdfs_verificar.py](../cierre/hdfs_verificar.py) |
+| A | [cierre/hive_dashboard.py](../cierre/hive_dashboard.py) |
+| A | [cierre/mongo_consultas.py](../cierre/mongo_consultas.py) |
+| A | [cierre/particionamiento.sql](../cierre/particionamiento.sql) |
+| A | [cierre/postgres_real.py](../cierre/postgres_real.py) |
+| A | [cierre/preparar_postgres.py](../cierre/preparar_postgres.py) |
+| A | [cierre/publicar_hdfs.py](../cierre/publicar_hdfs.py) |
+| A | [cierre/publicar_postgres.py](../cierre/publicar_postgres.py) |
+| A | [cierre/recepcion.py](../cierre/recepcion.py) |
+| A | [cierre/recuperar_postgres.py](../cierre/recuperar_postgres.py) |
+| A | [cierre/requirements-dashboard.txt](../cierre/requirements-dashboard.txt) |
+| A | [cierre/requirements-hadoop.txt](../cierre/requirements-hadoop.txt) |
+| A | [cierre/spark_hdfs.py](../cierre/spark_hdfs.py) |
+| A | [cierre/validar_etl.py](../cierre/validar_etl.py) |
+| A | [cierre/validar_hive_edward.py](../cierre/validar_hive_edward.py) |
+| A | [cierre/visual_conectado.py](../cierre/visual_conectado.py) |
+| M | [docs/RESULTADOS_INTEGRACION_SPRINT2.md](../docs/RESULTADOS_INTEGRACION_SPRINT2.md) |
+| A | [docs/analisis_financiero_cierre.md](../docs/analisis_financiero_cierre.md) |
+| M | [docs/analisis_spark.md](../docs/analisis_spark.md) |
+| A | [docs/archivos_cierre_20261202.md](../docs/archivos_cierre_20261202.md) |
+| A | [docs/calidad.md](../docs/calidad.md) |
+| A | [docs/cierre_edward_20261201.md](../docs/cierre_edward_20261201.md) |
+| A | [docs/cierre_evidencias_edward.md](../docs/cierre_evidencias_edward.md) |
+| A | [docs/cobertura_rubrica_cierre_integral.md](../docs/cobertura_rubrica_cierre_integral.md) |
+| M | [docs/cobertura_rubrica_sprint2.md](../docs/cobertura_rubrica_sprint2.md) |
+| M | [docs/comparacion_tecnologica.md](../docs/comparacion_tecnologica.md) |
+| A | [docs/contrato_sprint2.md](../docs/contrato_sprint2.md) |
+| A | [docs/defensa_cierre_integral.md](../docs/defensa_cierre_integral.md) |
+| A | [docs/evidencias_cierre_integral_20261202.md](../docs/evidencias_cierre_integral_20261202.md) |
+| A | [docs/fuentes.md](../docs/fuentes.md) |
+| A | [docs/informe_cierre_integral_20261202.md](../docs/informe_cierre_integral_20261202.md) |
+| A | [etl/Dockerfile.spark](../etl/Dockerfile.spark) |
+| A | [etl/README.md](../etl/README.md) |
+| A | [etl/__init__.py](../etl/__init__.py) |
+| A | [etl/aprobar.py](../etl/aprobar.py) |
+| A | [etl/cierre_local.py](../etl/cierre_local.py) |
+| A | [etl/export_mongo.py](../etl/export_mongo.py) |
+| A | [etl/export_pg_hdfs.py](../etl/export_pg_hdfs.py) |
+| A | [etl/export_postgres_csv.py](../etl/export_postgres_csv.py) |
+| A | [etl/fixture.py](../etl/fixture.py) |
+| A | [etl/fuentes.py](../etl/fuentes.py) |
+| A | [etl/hdfs.py](../etl/hdfs.py) |
+| A | [etl/medir_fuentes.py](../etl/medir_fuentes.py) |
+| A | [etl/requirements.txt](../etl/requirements.txt) |
+| A | [etl/verificar_mongo.py](../etl/verificar_mongo.py) |
+| M | [hadoop/compose.yaml](../hadoop/compose.yaml) |
+| M | [hadoop/pruebas/mongo_dashboard.py](../hadoop/pruebas/mongo_dashboard.py) |
+| A | [hadoop/pruebas/test_referencia_multipart.py](../hadoop/pruebas/test_referencia_multipart.py) |
+| M | [hadoop/referencia.py](../hadoop/referencia.py) |
+| A | [pruebas/cierre/test_curated_streaming.py](../pruebas/cierre/test_curated_streaming.py) |
+| A | [pruebas/cierre/test_hdfs_prevalidacion.py](../pruebas/cierre/test_hdfs_prevalidacion.py) |
+| A | [pruebas/cierre/test_hive_controles.py](../pruebas/cierre/test_hive_controles.py) |
+| A | [pruebas/cierre/test_publicaciones_prevalidacion.py](../pruebas/cierre/test_publicaciones_prevalidacion.py) |
+| A | [pruebas/cierre/test_recepcion.py](../pruebas/cierre/test_recepcion.py) |
+| M | [spark/cli.py](../spark/cli.py) |
+| A | [spark/consultas/S02.py](../spark/consultas/S02.py) |
+| A | [spark/consultas/S08.py](../spark/consultas/S08.py) |
+| A | [spark/contrato_eventos.py](../spark/contrato_eventos.py) |
+| A | [spark/etl.py](../spark/etl.py) |
+| M | [spark/exportar.py](../spark/exportar.py) |
+| M | [spark/publicacion.py](../spark/publicacion.py) |
+| M | [spark/reporte_consolidado.py](../spark/reporte_consolidado.py) |
+| A | [tests/integracion/test_curated_overview.py](../tests/integracion/test_curated_overview.py) |
+| A | [tests/spark/test_edward.py](../tests/spark/test_edward.py) |
+| A | [tests/spark/test_eventos_cierre.py](../tests/spark/test_eventos_cierre.py) |

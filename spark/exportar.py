@@ -25,10 +25,10 @@ def metadatos(args):
         filtros.update(desde=args.desde, hasta=args.hasta)
     if args.consulta in ("S03", "S05", "S06", "S07", "S09"):
         filtros.update(variable=args.variable, tipo_sensor=args.tipo_sensor)
-    if args.consulta == "S05":
+    if args.consulta in ("S05", "S02", "S08"):
         filtros["fuente"] = args.fuente
     parametros = {}
-    nombres = {"S01": (), "S03": ("granularidad",),
+    nombres = {"S01": (), "S02": (), "S08": (), "S03": ("granularidad",),
         "S04": ("variable_x", "variable_y", "unidad_x", "unidad_y", "tipo_sensor_x", "tipo_sensor_y", "granularidad", "min_pares"),
         "S05": ("perfil_movilidad",),
         "S06": ("granularidad", "ventana_periodos"), "S07": ("umbral_z", "min_observaciones"),

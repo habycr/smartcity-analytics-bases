@@ -64,7 +64,7 @@ spark_base = PERIOD_ZONE | {"naturaleza"}
 spark_series = spark_base | {"variable", "tipo"}
 spark = _specs(SPARK, "S", [
     _entry("Sensores con más lecturas", "Conteo de filas por sensor.", spark_base),
-    _entry("Eventos geográficos", "Pendiente del contrato de eventos geográficos.", spark_base),
+    _entry("Eventos geográficos", "Eventos únicos por zona y coordenadas disponibles.", spark_base | {"fuente"}),
     _entry("Evolución temporal", "Medias, extremos y conteos por período UTC y serie.", spark_series, "granularidad"),
     _entry("Correlación de variables", "Pearson sobre períodos emparejados. Incluye pares y cobertura.",
            spark_base, "variable_x", "variable_y", "unidad_x", "unidad_y", "tipo_sensor_x",
@@ -75,7 +75,7 @@ spark = _specs(SPARK, "S", [
            "granularidad", "ventana_periodos"),
     _entry("Anomalías", "Candidatos estadísticos con Z-score y cobertura.", spark_series,
            "umbral_z", "min_observaciones"),
-    _entry("Categorías de eventos", "Pendiente del contrato de categorías.", spark_base),
+    _entry("Categorías de eventos", "Eventos únicos por categoría, severidad y procedencia.", spark_base | {"fuente"}),
     _entry("Comparación de años", "Compara celdas horarias homólogas y declara su cobertura.",
            spark_series - {"desde", "hasta"}, "anio_base", "anio_comparacion", "perfil", "min_celdas"),
     _entry("Informe consolidado", "Inventario de ejecuciones Spark verificadas del mismo snapshot.", frozenset()),
