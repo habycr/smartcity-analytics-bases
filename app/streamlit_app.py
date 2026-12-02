@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 import streamlit as st
 
-from app.adapters import demo, postgres, spark, spark_live
+from app.adapters import curated, demo, postgres, spark, spark_live
 from app.catalog import ENGINES, MONGO, QUERIES, SPARK
 from app.config import Config
 from app.contracts import Filters, NoCoverage, State, Unavailable
@@ -26,7 +26,7 @@ PARAM_LABELS = {
     "min_celdas": "Mínimo de celdas comunes", "perfil_movilidad": "Perfil horario de movilidad",
 }
 PARAM_DEFAULT = {"min_pares": 3, "ventana_periodos": 3, "umbral_z": 3.0, "min_observaciones": 3,
-                 "anio_base": 2025, "anio_comparacion": 2026, "min_celdas": 1, "variable_x": "pm25",
+                 "anio_base": 2024, "anio_comparacion": 2025, "min_celdas": 1, "variable_x": "pm25",
                  "variable_y": "pm10"}
 
 
@@ -123,7 +123,8 @@ def overview(config, mode, filters):
         return cached[1]
     try:
         with st.spinner("Consultando observaciones canónicas…"):
-            summary = connected_overview(postgres.overview(filters, config), filters)
+            summary = (curated.overview(config, filters) if config.spark_input and config.spark_input_format == "parquet"
+                       else connected_overview(postgres.overview(filters, config), filters))
     except Unavailable as exc:
         return _unavailable(str(exc))
     except Exception as exc:
@@ -214,12 +215,13 @@ def domain_page(domain, config, mode, filters):
                              format_func={"day": "Día", "hour": "Hora", "minute": "Minuto"}.get)
         if mode == "Demo":
             visuals.iot_volume(demo_volume(summary["readings"], grain), summary["engine"])
-        elif not summary.get("message"):
+        elif config.spark_input or not summary.get("message"):
             cache_key = (filters, grain)
             stored = st.session_state.get("iot-volume")
             if not stored or stored[0] != cache_key:
                 try:
-                    stored = (cache_key, *postgres.observation_volume(filters, config, grain))
+                    provider = curated if config.spark_input and config.spark_input_format == "parquet" else postgres
+                    stored = (cache_key, *provider.observation_volume(filters, config, grain))
                     st.session_state["iot-volume"] = stored
                 except (NoCoverage, Unavailable) as exc:
                     st.info(str(exc))

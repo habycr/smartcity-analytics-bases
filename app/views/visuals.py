@@ -297,7 +297,7 @@ def hourly_chart(summary, variable, domain):
         return
     figures = defaultdict(lambda: defaultdict(Decimal))
     for row in rows:
-        figures[row["zona"]][row["hora_utc"]] += row["suma"]
+        figures[f'{row["zona"]} · {row["fuente"]} · {row["naturaleza"]}'][row["hora_utc"]] += row["suma"]
     figure = go.Figure()
     for index, (zone, hours) in enumerate(sorted(figures.items())):
         ordered = sorted(hours)

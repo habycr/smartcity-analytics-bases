@@ -10,7 +10,7 @@ from spark.publicacion import leer_publicacion, validar_run_id
 
 
 _CONSULTAS = tuple(f"S{indice:02}" for indice in range(1, 10))
-_PENDIENTES = {"S02", "S08"}
+_PENDIENTES = set()  # Las diez consultas están implementadas; puede faltar su publicación.
 _DIMENSIONES = {"zonas_distintas": "zona_id", "fuentes_distintas": "fuente",
                 "naturalezas_distintas": "sintetico"}
 _COBERTURA = {

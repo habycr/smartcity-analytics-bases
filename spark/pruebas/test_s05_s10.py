@@ -114,7 +114,7 @@ class SparkFabioTest(unittest.TestCase):
                 self.assertEqual(filas["S06"].filas_con_cobertura, 0)
                 self.assertIsNotNone(filas["S06"].primer_instante_resultado_utc)
                 self.assertEqual(filas["S01"].estado, "SIN_PUBLICACION")
-                self.assertEqual((filas["S02"].estado, filas["S08"].estado), ("PENDIENTE", "PENDIENTE"))
+                self.assertEqual((filas["S02"].estado, filas["S08"].estado), ("SIN_PUBLICACION", "SIN_PUBLICACION"))
                 self.assertIsNone(filas["S02"].cantidad_resultados)
 
             with self.assertRaisesRegex(ValueError, "misma instantánea"):
