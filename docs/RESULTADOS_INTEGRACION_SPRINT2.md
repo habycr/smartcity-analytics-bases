@@ -1,5 +1,7 @@
 # Informe de integración de Javier — J3/J4 y rúbrica
 
+> Actualización del 02/12/2026: el contenido siguiente documenta J3/J4 del 30/11 y sus limitaciones de entonces. La integración Ubuntu de Edward, PostgreSQL privado EPA, HDFS/Hive y dashboard se documenta por separado en el informe de cierre integral; no se reescriben cifras históricas.
+
 Fecha: 30/11/2026, America/Costa_Rica; ejecuciones registradas en UTC.
 Este informe distingue componentes verificados de integración global pendiente.
 
@@ -345,3 +347,7 @@ SHA-256 del log de la última regresión: `b9e047d5b8d8d65d6b019d66c9ca60b2b4703
 | C | A | `docs/defensa_sprint2_javier.md` |
 
 A=archivo creado, M=modificado. Totales:60 creados,3 modificados,0 eliminados.
+
+
+Cierre actual: [informe A–N del 02/12/2026](informe_cierre_integral_20261202.md),
+con evidencia EPA real, cuatro motores y pendientes expresos. El historial se conserva.
