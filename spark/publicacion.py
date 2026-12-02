@@ -11,9 +11,9 @@ from pyspark.sql import DataFrame, functions as F, types as T
 from spark.contrato import exigir_utc
 
 VERSION = "smartcity.spark.salidas.v1"
-CONSULTAS = ("S01", "S03", "S04", "S05", "S06", "S07", "S09", "S10")
+CONSULTAS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10")
 FILTROS = {"desde", "hasta", "zona_id", "sintetico", "variable", "tipo_sensor"}
-PARAMETROS_CONSULTA = {"S01": set(), "S03": {"granularidad"},
+PARAMETROS_CONSULTA = {"S01": set(), "S02": set(), "S08": set(), "S03": {"granularidad"},
     "S04": {"granularidad", "variable_x", "variable_y", "unidad_x", "unidad_y", "tipo_sensor_x", "tipo_sensor_y", "min_pares"},
     "S05": {"perfil_movilidad"},
     "S06": {"granularidad", "ventana_periodos"}, "S07": {"umbral_z", "min_observaciones"},
@@ -74,8 +74,10 @@ def _metadatos_seguros(consulta, parametros, filtros):
     permitidos = FILTROS - ({"desde", "hasta"} if consulta == "S09" else set())
     if consulta in ("S01", "S04"):
         permitidos -= {"variable", "tipo_sensor"}
-    elif consulta == "S05":
+    elif consulta in ("S05", "S02", "S08"):
         permitidos.add("fuente")
+        if consulta in ("S02", "S08"):
+            permitidos -= {"variable", "tipo_sensor"}
     elif consulta == "S10":
         permitidos = set()
     if not isinstance(filtros, dict) or set(filtros) - permitidos:
@@ -118,6 +120,7 @@ def publicar(resultado: DataFrame, *, consulta, salida, run_id, snapshot_id,
         "ruta_resultados": {"parquet": "parquet", "jsonl": "jsonl"},
         "formato": ["parquet", "jsonl"], "estado": "EN_PROCESO",
         "metodo_analitico": {"S01": "conteo de filas por sensor", "S03": "agregación temporal UTC",
+            "S02": "eventos únicos por zona y coordenadas", "S08": "eventos únicos por categoría y severidad",
             "S04": "Pearson de medias emparejadas", "S05": "conteo de lecturas por zona",
             "S06": "variación y media móvil de períodos consecutivos",
             "S07": "Z-score interno con desviación muestral", "S09": "medias de celdas horarias homólogas",
@@ -129,10 +132,10 @@ def publicar(resultado: DataFrame, *, consulta, salida, run_id, snapshot_id,
         m["metodo_analitico"] = "conteo horario UTC de lecturas de una variable de movilidad"
     _guardar_manifiesto(raiz, m)
     try:
-        resultado.write.mode("errorifexists").parquet(str(raiz / "parquet"))
-        materializado = resultado.sparkSession.read.parquet(str(raiz / "parquet"))
+        resultado.write.mode("errorifexists").parquet((raiz / "parquet").as_uri())
+        materializado = resultado.sparkSession.read.parquet((raiz / "parquet").as_uri())
         m["cantidad_resultados"] = materializado.count()
-        _para_json(materializado).write.mode("errorifexists").option("ignoreNullFields", "false").json(str(raiz / "jsonl"))
+        _para_json(materializado).write.mode("errorifexists").option("ignoreNullFields", "false").json((raiz / "jsonl").as_uri())
         m["estado"] = "COMPLETADO"
         _guardar_manifiesto(raiz, m)
     except Exception as exc:
@@ -185,11 +188,11 @@ def leer_publicacion(sesion, ruta_run, formato="parquet"):
         raise ValueError("El directorio no coincide con run_id")
     esquema = T.StructType.fromJson(m["esquema_salida"])
     if formato == "parquet":
-        df = sesion.read.parquet(str(datos))
+        df = sesion.read.parquet(datos.as_uri())
         if [(c.name, c.dataType) for c in df.schema] != [(c.name, c.dataType) for c in esquema]:
             raise ValueError("Esquema Parquet distinto del manifiesto")
     else:
-        df = sesion.read.schema(_esquema_json(esquema)).option("mode", "FAILFAST").json(str(datos))
+        df = sesion.read.schema(_esquema_json(esquema)).option("mode", "FAILFAST").json(datos.as_uri())
         invalidos, columnas = [], []
         for c in esquema:
             col = F.col(c.name)

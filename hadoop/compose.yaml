@@ -24,7 +24,7 @@ services:
     <<: *base
     hostname: namenode
     command: [namenode]
-    mem_limit: 512m
+    mem_limit: 1024m
     ports: ['127.0.0.1:9870:9870', '127.0.0.1:8020:8020']
     volumes: [namenode:/data]
     healthcheck:
@@ -36,7 +36,7 @@ services:
     <<: *base
     hostname: datanode1
     command: [datanode]
-    mem_limit: 384m
+    mem_limit: 1024m
     volumes: [datanode1:/data]
     depends_on:
       namenode: {condition: service_healthy}
@@ -44,7 +44,7 @@ services:
     <<: *base
     hostname: datanode2
     command: [datanode]
-    mem_limit: 384m
+    mem_limit: 1024m
     volumes: [datanode2:/data]
     depends_on:
       namenode: {condition: service_healthy}

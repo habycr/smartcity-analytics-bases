@@ -1,5 +1,7 @@
 # Cobertura de rúbrica — auditoría de Javier, 30/11/2026
 
+> Actualización del 02/12/2026: esta auditoría del 30/11 se conserva como historial. La matriz vigente del enunciado oficial, con 12 criterios, está en [cobertura del cierre integral](cobertura_rubrica_cierre_integral.md); los resultados actuales están en el informe de cierre.
+
 Se inspeccionaron enunciado oficial y división locales. El PDF de rúbrica
 `Rubrica_SmartCity_Analytics_CE3101_261130_023234.pdf` no se encontró en las
 rutas inspeccionadas: esta matriz usa **los siete criterios transcritos por
@@ -141,3 +143,7 @@ técnico no sustituyen una interfaz ni una defensa oral ejecutada.
 VERIFICADO en volumen/algoritmo no certifica calidad ambiental, independencia
 de fuentes, distribución multinodo ni que el proyecto completo cumpla la
 rúbrica. No se ejecutaron comandos destructivos sobre infraestructura ajena.
+
+
+Cierre actual: [informe A–N del 02/12/2026](informe_cierre_integral_20261202.md),
+con evidencia EPA real, cuatro motores y pendientes expresos. El historial se conserva.
