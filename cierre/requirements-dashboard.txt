@@ -1,0 +1,5 @@
+# Entorno de presentación separado: Arrow/PyMongo difieren del de procesamiento.
+-r ../app/requirements.txt
+-r ../app/requirements-hive.txt
+python-dotenv==1.2.4
+playwright==1.58.0
