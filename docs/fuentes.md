@@ -28,7 +28,7 @@ El escenario permite comparar meses/días/horas homólogos 2024/2025 y hacer cor
 
 Medir tamaño original de ZIP/CSV (comprimido y tamaño de miembros ZIP), tamaño RAW lógico, Parquet comprimido y bytes HDFS por archivo sin multiplicar por replicación. Conservar manifiestos y calidad. Registrar los conteos reales de cada variable/fuente/naturaleza y cobertura temporal; una demostración sin NOAA no satisface dos fuentes. Los tamaños originales no pueden inferirse de los nombres de archivo.
 
-## Recepción y verificación Ubuntu — 02/12/2026
+## Recepción inicial y verificación Ubuntu — 02/12/2026
 
 Se recibieron los dos ZIP horarios EPA y los dos CSV NOAA en el paquete de fuentes;
 se verificaron sus hashes y 114.710.121 bytes totales. No se recibieron
@@ -38,3 +38,25 @@ con archivos recibidos, semilla 506 y 30 días produjo los mismos cuatro RAW,
 byte por byte, que Edward. El control de los dos millones EPA entre ZIP, Mongo y
 curated Ubuntu también aprobó. Los respaldos Windows se conservaron como referencia.
 Los hashes y límites de estas comprobaciones figuran en el informe y su evidencia.
+
+## Recepción complementaria EPA — verificada 02/12/2026
+
+Los originales `aqs_sites (1).zip` y `aqs_monitors (1).zip` se recibieron en Música,
+se verificaron por CRC y SHA-256 y se copiaron sin alterarlos a `datos/reales/`
+como `aqs_sites.zip` y `aqs_monitors.zip` (fuera de Git).
+
+| Archivo | Bytes ZIP | SHA-256 |
+|---|---:|---|
+| aqs_sites.zip | 1018314 | 56b322f6a3d5368d055bce53d0988275c0b27fbcced3d57a6ce8f2e2b539e15a |
+| aqs_monitors.zip | 6919360 | e8325216d4ec5df462a23c201e6ffa1176b2fce363c9f6b0e3f18ce6ad958525 |
+
+Extracción declarada por EPA: 2026-06-26. Contienen 20.994 sitios y 370.090
+monitores. El subconjunto integrado de 1.094 ubicaciones y 1.528 sensores coincide
+en IDs (incluidos POC/ceros iniciales), coordenadas y metadatos derivados por el
+cargador: cero diferencias, faltantes o duplicados. Son poblaciones de distinto
+tamaño, no catálogos incompatibles. No se reemplazaron CSV ni se recargaron datos.
+
+Verificación repetible: `python3 -m cierre.catalogos_epa --salida /ruta/nueva.json`.
+El manifiesto de recepción está en `datos/reales/manifiesto_catalogos_epa.json`.
+Se revisaron los siete documentos y el auxiliar de `Cierre_Edward_para_Javier.zip`;
+sus aclaraciones no exigieron cambios de esquema/carga ni ratifican el contrato.
